@@ -375,6 +375,71 @@
             body { background: #FFFFFF !important; }
         }
 
+        /* Clean CargoTrace styling for Laravel default Tailwind pagination (no Tailwind loaded) */
+        nav[aria-label="Pagination Navigation"] {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 13px;
+            color: #64748B;
+        }
+        nav[aria-label="Pagination Navigation"] svg,
+        svg.w-5.h-5 {
+            width: 16px !important;
+            height: 16px !important;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        nav[aria-label="Pagination Navigation"] > div:first-child {
+            display: none;
+        }
+        nav[aria-label="Pagination Navigation"] > div:last-child {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        nav[aria-label="Pagination Navigation"] span[aria-current="page"] > span,
+        nav[aria-label="Pagination Navigation"] a,
+        nav[aria-label="Pagination Navigation"] span[aria-disabled="true"] > span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 32px;
+            height: 32px;
+            padding: 0 10px;
+            border-radius: 8px;
+            border: 1px solid #FED7AA;
+            background: #FFFFFF;
+            color: #4B362E;
+            font-weight: 700;
+            font-size: 12.5px;
+            text-decoration: none;
+            margin: 0 2px;
+        }
+        nav[aria-label="Pagination Navigation"] a:hover {
+            background: #FFF7ED;
+            border-color: #EA580C;
+            color: #EA580C;
+        }
+        nav[aria-label="Pagination Navigation"] span[aria-current="page"] > span {
+            background: linear-gradient(135deg, #DC2626, #EA580C);
+            color: #FFFFFF;
+            border-color: transparent;
+        }
+        nav[aria-label="Pagination Navigation"] span[aria-disabled="true"] > span {
+            opacity: 0.45;
+            cursor: default;
+        }
+        @media (max-width: 640px) {
+            nav[aria-label="Pagination Navigation"] > div:first-child { display: flex; gap: 8px; width: 100%; justify-content: space-between; }
+            nav[aria-label="Pagination Navigation"] > div:last-child { display: none; }
+        }
+
         .bell-btn {
             position: relative;
             width: 40px;
