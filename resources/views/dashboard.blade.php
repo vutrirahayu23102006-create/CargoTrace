@@ -955,32 +955,6 @@
         </div>
     </section>
 
-    {{-- ROUTE GROUP CONFIGURATION & KPI (GROUPS A, B, C) --}}
-    @if(!empty($routeGroups))
-    <section style="margin-bottom:16px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:10px;flex-wrap:wrap;">
-            <div style="font-size:14px;font-weight:800;color:#2B1912;">Route Group Configuration &amp; KPI</div>
-            <div style="font-size:11.5px;color:#6E5246;font-weight:600;">Group A (Europe) &bull; Group B (North America) &bull; Group C (Australia)</div>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;">
-            @foreach($routeGroups as $rg)
-                <div style="background:#FFFFFF;border:1px solid #FDE4D2;border-left:5px solid {{ $rg['color'] }};border-radius:14px;padding:14px 16px;box-shadow:0 4px 14px rgba(154,52,18,0.05);">
-                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-                        <span style="font-size:14px;font-weight:800;color:#2B1912;">{{ $rg['code'] }}</span>
-                        <span style="font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:#FFF7ED;color:{{ $rg['color'] }};border:1px solid #FED7AA;">{{ $rg['kpi_value'] }}</span>
-                    </div>
-                    <div style="font-size:12px;color:#4B362E;line-height:1.65;">
-                        <div><strong>Route:</strong> <span>{{ $rg['route'] }}</span></div>
-                        <div><strong>Delay Threshold:</strong> <span>{{ $rg['threshold'] }}</span></div>
-                        <div><strong>Main Exception:</strong> <span>{{ $rg['exception'] }}</span></div>
-                        <div><strong>KPI:</strong> <span>{{ $rg['kpi_label'] }}</span></div>
-                    </div>
-                </div>
-            @endforeach
-        </div>
-    </section>
-    @endif
-
     {{-- MIDDLE: ROUTE OVERVIEW (3D GLOBE + WEATHER) + RECENT SHIPMENTS --}}
     <section class="mid-grid">
         <div class="card">
