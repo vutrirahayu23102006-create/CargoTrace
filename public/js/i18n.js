@@ -98,6 +98,8 @@
         'Checkpoint': 'Titik Singgah',
         'Destination': 'Tujuan',
         '🚢 Ship • ✈️ Plane • 🚛 Truck': '🚢 Kapal • ✈️ Pesawat • 🚛 Truk',
+        '🌐 Back to 3D Globe': '🌐 Kembali ke Bumi 3D',
+        '🗺️ OpenStreetMap — zoom for streets, villages, kecamatan & more': '🗺️ OpenStreetMap — zoom untuk jalan, kampung, kecamatan & lainnya',
         'Track': 'Lacak',
         'Reset': 'Reset',
 

@@ -1016,6 +1016,7 @@
                     <button type="button" id="btnToggleRotate" class="globe-ctrl-btn" aria-label="Pause/Resume Rotation" title="Pause / Resume Rotation">&#10074;&#10074;</button>
                     <button type="button" id="btnZoomIn" class="globe-ctrl-btn" aria-label="Zoom In" title="Zoom In">+</button>
                     <button type="button" id="btnZoomOut" class="globe-ctrl-btn" aria-label="Zoom Out" title="Zoom Out">&minus;</button>
+                    <button type="button" id="btnDeepZoom" class="globe-ctrl-btn" aria-label="Street Map" title="Open Street-Level Detail Map" style="font-size:12px;">🗺️</button>
                     <button type="button" id="btnResetGlobe" class="globe-ctrl-btn globe-reset-btn" aria-label="Reset View" title="Reset View">Reset</button>
                 </div>
                 <div id="globeZoomBadge" style="position:absolute;bottom:10px;left:10px;z-index:10;background:rgba(15,26,46,0.78);color:#E2E8F0;font-size:10px;font-weight:700;padding:4px 9px;border-radius:999px;pointer-events:none;border:1px solid rgba(255,255,255,0.14);">
@@ -1499,6 +1500,24 @@ document.getElementById('btnToggleRotate')?.addEventListener('click', (e) => {
     ctrl.autoRotate = !ctrl.autoRotate;
     e.currentTarget.innerHTML = ctrl.autoRotate ? '&#10074;&#10074;' : '&#9654;';
 });
+
+// ===== DASHBOARD HYBRID: Deep Zoom → Leaflet Detail Map =====
+if (typeof L !== 'undefined' && typeof window.attachLeafletDetailMap === 'function') {
+    const dashStage = globeEl.parentElement;
+    const dashArcs = arcsData.map(a => ({
+        startLat: a.startLat, startLng: a.startLng,
+        endLat: a.endLat, endLng: a.endLng
+    }));
+    window.attachLeafletDetailMap(dashStage, world, pointsData, dashArcs, {});
+
+    // Manual Deep Zoom button: open Leaflet at current globe center
+    document.getElementById('btnDeepZoom')?.addEventListener('click', () => {
+        const pov = world.pointOfView();
+        if (dashStage._openLeafletMap) {
+            dashStage._openLeafletMap(pov.lat, pov.lng);
+        }
+    });
+}
 
 // Interactive Hub Weather Switcher (Open-Meteo live fetch)
 document.getElementById('weatherCitySelect')?.addEventListener('change', async function () {

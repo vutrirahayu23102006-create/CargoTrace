@@ -6,6 +6,8 @@
     <title>@yield('title', 'CargoTrace') | CargoTrace</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     @stack('styles')
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -320,6 +322,50 @@
         }
         .globe3d-btn:hover { background: #EA580C; border-color: #EA580C; }
         .globe3d-reset { width: auto; padding: 0 11px; font-size: 11px; font-weight: 700; }
+
+        /* Leaflet detail map overlay (hybrid 3D→2D) */
+        .leaflet-detail-wrap {
+            position: absolute;
+            inset: 0;
+            z-index: 50;
+            display: none;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+        .leaflet-detail-wrap.active { display: block; }
+        .leaflet-detail-map { width: 100%; height: 100%; }
+        .leaflet-back-btn {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 1000;
+            padding: 7px 14px;
+            border-radius: 10px;
+            border: 1.5px solid rgba(255,255,255,0.7);
+            background: linear-gradient(135deg, #DC2626, #EA580C);
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+        }
+        .leaflet-back-btn:hover { background: linear-gradient(135deg, #B91C1C, #DC2626); }
+        .leaflet-zoom-hint {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(15,26,46,0.82);
+            color: #E2E8F0;
+            font-size: 10.5px;
+            font-weight: 700;
+            pointer-events: none;
+            border: 1px solid rgba(255,255,255,0.15);
+            white-space: nowrap;
+        }
 
         .bell-btn {
             position: relative;

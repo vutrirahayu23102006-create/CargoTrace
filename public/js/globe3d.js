@@ -417,5 +417,132 @@ window.initCargoGlobe3D = function (opts) {
         }).observe(stage);
     }
 
+    // Attach Leaflet detail map to this globe instance
+    if (typeof L !== 'undefined') {
+        window.attachLeafletDetailMap(stage, world, points, arcs, opts);
+    }
+
     return world;
+};
+
+/**
+ * Hybrid 3D Globe → 2D Leaflet Detail Map.
+ * When user zooms deep into the globe (altitude ≤ 0.55), a full-featured OpenStreetMap
+ * Leaflet map opens showing streets, kampung, kecamatan, villages, and all names.
+ * "Back to 3D Globe" button returns to the 3D view.
+ */
+window.attachLeafletDetailMap = function (stage, globeInstance, points, arcs, opts) {
+    if (!stage || typeof L === 'undefined') return;
+
+    // Create overlay wrapper
+    let wrap = stage.querySelector('.leaflet-detail-wrap');
+    if (!wrap) {
+        wrap = document.createElement('div');
+        wrap.className = 'leaflet-detail-wrap';
+        wrap.innerHTML =
+            '<button class="leaflet-back-btn" type="button">🌐 Back to 3D Globe</button>' +
+            '<div class="leaflet-detail-map"></div>' +
+            '<div class="leaflet-zoom-hint">🗺️ OpenStreetMap — zoom for streets, villages, kecamatan & more</div>';
+        stage.appendChild(wrap);
+    }
+
+    const mapDiv = wrap.querySelector('.leaflet-detail-map');
+    const backBtn = wrap.querySelector('.leaflet-back-btn');
+    let leafletMap = null;
+    let isLeafletActive = false;
+
+    function openLeafletMap(lat, lng) {
+        if (isLeafletActive) return;
+        isLeafletActive = true;
+        wrap.classList.add('active');
+
+        if (!leafletMap) {
+            leafletMap = L.map(mapDiv, {
+                center: [lat, lng],
+                zoom: 10,
+                zoomControl: true,
+                attributionControl: true,
+            });
+
+            // OpenStreetMap tile layer — has streets, kampung, kecamatan, villages, etc.
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            }).addTo(leafletMap);
+
+            // Add shipment points as markers
+            if (Array.isArray(points)) {
+                points.forEach(p => {
+                    if (!p.lat || !p.lng) return;
+                    const iconColor = p.type === 'origin' ? '#22C55E' : (p.type === 'destination' ? '#EF4444' : '#3B82F6');
+                    const iconSvg = '<svg width="24" height="34" viewBox="0 0 24 34"><path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 22 12 22s12-13 12-22C24 5.4 18.6 0 12 0z" fill="' + iconColor + '"/><circle cx="12" cy="12" r="5" fill="white"/></svg>';
+                    const icon = L.divIcon({
+                        html: iconSvg,
+                        iconSize: [24, 34],
+                        iconAnchor: [12, 34],
+                        popupAnchor: [0, -34],
+                        className: ''
+                    });
+                    const marker = L.marker([p.lat, p.lng], { icon }).addTo(leafletMap);
+                    const label = p.city ? (p.city + (p.country ? ', ' + p.country : '')) : (p.label || 'Location');
+                    marker.bindPopup(
+                        '<div style="font-family:Inter,sans-serif;font-size:12px;">' +
+                        '<strong style="color:' + iconColor + ';">' + (p.type === 'origin' ? '🟢 Origin' : (p.type === 'destination' ? '🔴 Destination' : '🔵 Checkpoint')) + '</strong><br>' +
+                        '<strong>' + label + '</strong>' +
+                        '</div>'
+                    );
+                });
+            }
+
+            // Draw route lines (arcs → polylines)
+            if (Array.isArray(arcs)) {
+                arcs.forEach(a => {
+                    if (a.startLat == null || a.endLat == null) return;
+                    L.polyline([[a.startLat, a.startLng], [a.endLat, a.endLng]], {
+                        color: '#EA580C',
+                        weight: 3,
+                        dashArray: '8, 6',
+                        opacity: 0.75
+                    }).addTo(leafletMap);
+                });
+            }
+        } else {
+            leafletMap.setView([lat, lng], 10);
+        }
+
+        setTimeout(() => leafletMap.invalidateSize(), 100);
+    }
+
+    function closeLeafletMap() {
+        isLeafletActive = false;
+        wrap.classList.remove('active');
+    }
+
+    backBtn.addEventListener('click', () => {
+        closeLeafletMap();
+        if (globeInstance) {
+            const p = globeInstance.pointOfView();
+            globeInstance.pointOfView({ lat: p.lat, lng: p.lng, altitude: 1.5 }, 500);
+        }
+    });
+
+    // Auto-trigger: when globe zoom is very deep, switch to Leaflet
+    if (globeInstance && typeof globeInstance.controls === 'function') {
+        const ctrl = globeInstance.controls();
+        let deepZoomTimer = null;
+        ctrl.addEventListener('change', () => {
+            if (isLeafletActive) return;
+            clearTimeout(deepZoomTimer);
+            deepZoomTimer = setTimeout(() => {
+                const pov = globeInstance.pointOfView();
+                if (pov.altitude <= 0.55) {
+                    openLeafletMap(pov.lat, pov.lng);
+                }
+            }, 300);
+        });
+    }
+
+    // Manual open from deep-zoom button
+    stage._openLeafletMap = openLeafletMap;
+    stage._closeLeafletMap = closeLeafletMap;
 };
