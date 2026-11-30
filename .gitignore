@@ -28,3 +28,6 @@ Thumbs.db
 *.backup
 *.backup2
 *.backup3
+
+# Orange theme backup files
+*.orange-backup

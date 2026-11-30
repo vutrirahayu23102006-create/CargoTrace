@@ -1,17 +1,44 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shipment Details | CargoTrace</title>
-    <link
-        rel="stylesheet"
-        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    >
-
 
     <style>
+        .globe3d-stage {
+            position: relative;
+            width: 100%;
+            height: 360px;
+            border-radius: 14px;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 45% 40%, #1F2D4A 0%, #0F1A2E 60%, #070E1A 100%);
+            border: 1px solid #E2E8F0;
+        }
+        .globe3d-canvas { width: 100%; height: 100%; cursor: grab; touch-action: none; }
+        .globe3d-canvas:active { cursor: grabbing; }
+        .globe3d-controls {
+            position: absolute;
+            bottom: 12px; right: 12px;
+            z-index: 12;
+            display: flex;
+            gap: 6px;
+        }
+        .globe3d-btn {
+            width: 32px; height: 32px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.22);
+            background: rgba(15,26,46,0.85);
+            color: #FFFFFF;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .globe3d-btn:hover { background: #EA580C; border-color: #EA580C; }
+        .globe3d-reset { width: auto; padding: 0 11px; font-size: 11px; font-weight: 700; }
         * {
             margin: 0;
             padding: 0;
@@ -20,47 +47,50 @@
         }
 
         body {
-            background: #f4f7fb;
-            color: #26364a;
+            background: #F8FAFC;
+            color: #172B4D;
         }
 
         header {
-            background: #10243e;
-            color: white;
-            padding: 20px 5%;
+            background: #FFFFFF;
+            padding: 18px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 15px;
+            box-shadow: 0 2px 12px rgba(23, 43, 77, .06);
         }
 
         header h2 {
-            font-size: 22px;
+            color: #F97316;
+            font-size: 23px;
+            font-weight: 800;
         }
 
         header nav {
             display: flex;
-            gap: 18px;
             align-items: center;
+            gap: 22px;
         }
 
-        header a {
-            color: white;
+        header nav a {
+            color: #475569;
             text-decoration: none;
             font-size: 14px;
+            font-weight: 600;
         }
 
-        header a:hover {
-            color: #22c7b8;
+        header nav a:hover {
+            color: #F97316;
         }
 
         .logout-button {
-            background: #22c7b8;
-            color: #10243e;
+            background: #FFF0E2;
+            color: #EA580C;
             border: none;
-            padding: 9px 16px;
-            border-radius: 6px;
+            padding: 10px 16px;
+            border-radius: 8px;
             cursor: pointer;
             font-weight: bold;
         }
@@ -68,7 +98,7 @@
         .container {
             width: 90%;
             max-width: 1200px;
-            margin: 30px auto;
+            margin: 32px auto;
         }
 
         .page-heading {
@@ -81,56 +111,67 @@
         }
 
         .page-heading h1 {
-            color: #10243e;
-            font-size: 27px;
+            font-size: 28px;
+            color: #172B4D;
+            margin-bottom: 8px;
         }
 
-        .back-button {
-            background: #10243e;
-            color: white;
-            padding: 10px 16px;
-            border-radius: 6px;
-            text-decoration: none;
+        .page-heading p {
+            color: #64748B;
             font-size: 14px;
         }
 
+        .back-button {
+            background: #F97316;
+            color: white;
+            padding: 11px 17px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .back-button:hover,
+        .submit-button:hover {
+            background: #EA580C;
+        }
+
         .card {
-            background: white;
+            background: #FFFFFF;
             padding: 25px;
-            border-radius: 12px;
+            border: 1px solid #E9EEF5;
+            border-radius: 14px;
             margin-bottom: 22px;
-            box-shadow: 0 3px 12px rgba(16, 36, 62, 0.06);
+            box-shadow: 0 4px 15px rgba(23, 43, 77, .04);
         }
 
         .card h2 {
-            color: #10243e;
+            color: #172B4D;
             font-size: 19px;
             margin-bottom: 20px;
-            border-bottom: 2px solid #e9eef4;
-            padding-bottom: 12px;
+            padding-bottom: 13px;
+            border-bottom: 2px solid #FFF0E2;
         }
 
         .grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        .detail-item {
-            margin-bottom: 8px;
+            gap: 23px;
         }
 
         .detail-item label {
             display: block;
-            color: #8290a2;
+            color: #94A3B8;
             font-size: 12px;
             margin-bottom: 7px;
+            font-weight: 600;
+            text-transform: uppercase;
         }
 
         .detail-item p {
             font-size: 15px;
-            font-weight: bold;
-            color: #26364a;
+            font-weight: 700;
+            color: #172B4D;
             overflow-wrap: anywhere;
         }
 
@@ -142,23 +183,32 @@
         }
 
         .route-location {
-            background: #f4f8fb;
-            padding: 20px;
-            border-radius: 9px;
+            background: #FFF7ED;
+            border: 1px solid #FFEDD5;
+            padding: 22px;
+            border-radius: 11px;
         }
 
         .route-location small {
-            color: #8290a2;
+            color: #EA580C;
+            font-weight: bold;
+            letter-spacing: 1px;
         }
 
         .route-location h3 {
-            color: #10243e;
-            margin-top: 8px;
+            color: #172B4D;
+            margin: 9px 0 5px;
+            font-size: 19px;
+        }
+
+        .route-location p {
+            color: #64748B;
+            font-size: 14px;
         }
 
         .route-arrow {
-            color: #22b8aa;
-            font-size: 28px;
+            color: #F97316;
+            font-size: 30px;
             font-weight: bold;
         }
 
@@ -168,27 +218,27 @@
             border-radius: 20px;
             font-size: 12px;
             font-weight: bold;
-            background: #e1f6f3;
-            color: #087e72;
+            background: #FFF0E2;
+            color: #C2410C;
         }
 
         .status.OPEN {
-            background: #fff0e2;
-            color: #b96a17;
+            background: #FFF0E2;
+            color: #C2410C;
         }
 
         .status.INVESTIGATING {
-            background: #e7efff;
-            color: #315eaa;
+            background: #DBEAFE;
+            color: #1D4ED8;
         }
 
         .status.RESOLVED {
-            background: #e1f6e9;
-            color: #21834b;
+            background: #DCFCE7;
+            color: #15803D;
         }
 
         .timeline {
-            border-left: 3px solid #22c7b8;
+            border-left: 3px solid #FDBA74;
             margin-left: 10px;
             padding-left: 25px;
         }
@@ -198,6 +248,10 @@
             padding-bottom: 25px;
         }
 
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
         .timeline-item::before {
             content: "";
             position: absolute;
@@ -205,22 +259,23 @@
             top: 3px;
             width: 14px;
             height: 14px;
-            background: #22c7b8;
+            background: #F97316;
             border: 3px solid white;
             border-radius: 50%;
-            box-shadow: 0 0 0 2px #22c7b8;
+            box-shadow: 0 0 0 2px #FDBA74;
         }
 
         .timeline-item h3 {
             font-size: 15px;
-            color: #10243e;
-            margin-bottom: 6px;
+            color: #EA580C;
+            margin-bottom: 8px;
         }
 
         .timeline-item p {
             font-size: 13px;
-            color: #68778a;
-            margin-bottom: 5px;
+            color: #64748B;
+            margin-bottom: 6px;
+            line-height: 1.5;
         }
 
         .form-grid {
@@ -239,54 +294,54 @@
 
         .form-group label {
             display: block;
-            margin-bottom: 7px;
+            margin-bottom: 8px;
             font-size: 13px;
             font-weight: bold;
-            color: #34465d;
+            color: #334155;
         }
 
         .form-group input,
         .form-group select,
         .form-group textarea {
             width: 100%;
-            padding: 11px;
-            border: 1px solid #d8e0e9;
-            border-radius: 6px;
+            padding: 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
             outline: none;
             background: white;
-            color: #26364a;
+            color: #172B4D;
+            font-size: 14px;
         }
 
         .form-group input:focus,
         .form-group select:focus,
         .form-group textarea:focus {
-            border-color: #22c7b8;
+            border-color: #F97316;
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, .12);
         }
 
         .form-group textarea {
-            min-height: 90px;
+            min-height: 95px;
             resize: vertical;
         }
 
         .submit-button {
-            background: #22c7b8;
-            color: #10243e;
+            background: #F97316;
+            color: white;
             border: none;
             padding: 12px 20px;
-            border-radius: 6px;
+            border-radius: 8px;
             font-weight: bold;
             cursor: pointer;
-        }
-
-        .submit-button:hover {
-            background: #18ad9f;
+            font-size: 14px;
         }
 
         .exception {
-            border: 1px solid #e2e8ef;
-            border-left: 4px solid #e5a34c;
+            border: 1px solid #FED7AA;
+            border-left: 4px solid #F97316;
+            background: #FFFAF5;
             padding: 18px;
-            border-radius: 8px;
+            border-radius: 9px;
             margin-bottom: 15px;
         }
 
@@ -301,11 +356,11 @@
 
         .exception h3 {
             font-size: 15px;
-            color: #10243e;
+            color: #172B4D;
         }
 
         .exception p {
-            color: #65758a;
+            color: #64748B;
             font-size: 13px;
             line-height: 1.6;
             margin-bottom: 8px;
@@ -318,7 +373,7 @@
             flex-wrap: wrap;
             margin-top: 15px;
             padding-top: 14px;
-            border-top: 1px solid #e9eef4;
+            border-top: 1px solid #FFEDD5;
         }
 
         .exception-form .form-group {
@@ -328,33 +383,45 @@
         }
 
         .alert {
-            padding: 13px 16px;
-            border-radius: 7px;
+            padding: 14px 17px;
+            border-radius: 9px;
             margin-bottom: 20px;
+            font-size: 14px;
         }
 
         .alert-success {
-            background: #e1f6e9;
-            color: #21834b;
+            background: #DCFCE7;
+            color: #166534;
+            border: 1px solid #BBF7D0;
         }
 
         .alert-error {
-            background: #fdeaea;
-            color: #b42318;
+            background: #FEE2E2;
+            color: #991B1B;
+            border: 1px solid #FECACA;
         }
 
         .empty {
-            color: #8290a2;
+            color: #94A3B8;
             font-size: 14px;
             padding: 10px 0;
         }
 
         .divider {
             border: none;
-            border-top: 1px solid #e9eef4;
-            margin: 20px 0;
+            border-top: 1px solid #FFEDD5;
+            margin: 22px 0;
         }
-@media (max-width: 750px) {
+
+        #shipment-route-map {
+            width: 100%;
+            height: 420px;
+            border-radius: 11px;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        @media (max-width: 750px) {
             .grid {
                 grid-template-columns: repeat(2, 1fr);
             }
@@ -377,6 +444,7 @@
 
             .container {
                 width: 94%;
+                margin: 22px auto;
             }
 
             .card {
@@ -384,7 +452,19 @@
             }
 
             header {
-                padding: 18px 4%;
+                padding: 17px 4%;
+            }
+
+            header nav {
+                gap: 12px;
+            }
+
+            .page-heading h1 {
+                font-size: 23px;
+            }
+
+            #shipment-route-map {
+                height: 320px;
             }
         }
     </style>
@@ -411,9 +491,7 @@
     <div class="page-heading">
         <div>
             <h1>Shipment Details</h1>
-            <p style="color:#8290a2; margin-top:7px;">
-                Shipment Number: {{ $shipment->shipment_number }}
-            </p>
+            <p>Shipment Number: {{ $shipment->shipment_number }}</p>
         </div>
 
         <a href="{{ route('shipments.index') }}" class="back-button">
@@ -541,20 +619,61 @@
         </div>
     </section>
 
+    {{-- ETA & WEATHER ANALYSIS --}}
+    <section class="card">
+        <h2>ETA &amp; Destination Weather</h2>
+
+        <div class="grid">
+            <div class="detail-item">
+                <label>ETA Status</label>
+                <p>
+                    <span class="status {{ $etaAnalysis['is_delayed'] ? 'OPEN' : 'RESOLVED' }}">
+                        {{ $etaAnalysis['status'] }}
+                    </span>
+                </p>
+            </div>
+
+            <div class="detail-item">
+                <label>Delay Duration / Severity</label>
+                <p>
+                    {{ $etaAnalysis['delay_hours'] }} hrs ({{ $etaAnalysis['severity'] }})
+                </p>
+            </div>
+
+            <div class="detail-item">
+                <label>Destination Weather (Open-Meteo)</label>
+                <p>
+                    @if(!empty($destinationWeather))
+                        {{ $destinationWeather['temperature'] }}°C &bull;
+                        {{ $destinationWeather['condition'] }} &bull;
+                        Wind {{ $destinationWeather['windspeed'] }} km/h
+                    @else
+                        Weather service temporarily unavailable
+                    @endif
+                </p>
+            </div>
+        </div>
+    </section>
+
     {{-- SHIPMENT ROUTE MAP --}}
     <section class="card">
         <h2>Shipment Route Map</h2>
 
-        <p style="color:#68778a; font-size:14px; margin-bottom:15px;">
+        <p style="color:#64748B; font-size:14px; margin-bottom:15px;">
             Map showing the shipment origin, tracking locations, and destination.
         </p>
 
         @if($mapPoints->count() > 0)
-            <div id="shipment-route-map"
-                 style="width:100%; height:420px; border-radius:10px; overflow:hidden; z-index:1;">
+            <div class="globe3d-stage">
+                <div id="shipment-route-map" class="globe3d-canvas"></div>
+                <div class="globe3d-controls">
+                    <button type="button" id="shipZoomIn" class="globe3d-btn" title="Zoom In">+</button>
+                    <button type="button" id="shipZoomOut" class="globe3d-btn" title="Zoom Out">&minus;</button>
+                    <button type="button" id="shipReset" class="globe3d-btn globe3d-reset" title="Reset View">Reset</button>
+                </div>
             </div>
 
-            <p style="color:#8290a2; font-size:12px; margin-top:12px;">
+            <p style="color:#94A3B8; font-size:12px; margin-top:12px;">
                 Map data is based on saved location coordinates.
                 The line connects the recorded locations in sequence.
             </p>
@@ -672,7 +791,7 @@
 
         {{-- REPORT EXCEPTION --}}
         @if(in_array(auth()->user()->role, ['admin', 'operator']))
-            <h3 style="font-size:16px; margin-bottom:15px; color:#34465d;">
+            <h3 style="font-size:16px; margin-bottom:15px; color:#334155;">
                 Report a Shipment Problem
             </h3>
 
@@ -721,7 +840,7 @@
         @endif
 
         {{-- EXCEPTION LIST --}}
-        <h3 style="font-size:16px; margin-bottom:15px; color:#34465d;">
+        <h3 style="font-size:16px; margin-bottom:15px; color:#334155;">
             Reported Problems
         </h3>
 
@@ -816,51 +935,22 @@
 
 </main>
 
-
+<script src="{{ asset('js/i18n.js') }}"></script>
 @if($mapPoints->count() > 0)
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+    <script src="https://unpkg.com/globe.gl@2.32.1/dist/globe.gl.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+    <script src="{{ asset('js/globe3d.js') }}"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            const mapPoints = @json($mapPoints);
-            const mapElement = document.getElementById('shipment-route-map');
-
-            if (!mapElement || !mapPoints.length) {
-                return;
-            }
-
-            const map = L.map(mapElement);
-
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; OpenStreetMap contributors'
-            }).addTo(map);
-
-            const routeCoordinates = [];
-
-            mapPoints.forEach(function (point) {
-                const coordinate = [point.lat, point.lng];
-
-                routeCoordinates.push(coordinate);
-
-                L.marker(coordinate)
-                    .addTo(map)
-                    .bindPopup(
-                        '<strong>' + point.label + '</strong>'
-                    );
+            initCargoGlobe3D({
+                containerId: 'shipment-route-map',
+                points: @json($mapPoints),
+                connectSequential: true,
+                zoomInId: 'shipZoomIn',
+                zoomOutId: 'shipZoomOut',
+                resetId: 'shipReset'
             });
-
-            if (routeCoordinates.length > 1) {
-                const routeLine = L.polyline(routeCoordinates, {
-                    color: '#22c7b8',
-                    weight: 4
-                }).addTo(map);
-
-                map.fitBounds(routeLine.getBounds(), {
-                    padding: [30, 30]
-                });
-            } else {
-                map.setView(routeCoordinates[0], 5);
-            }
         });
     </script>
 @endif

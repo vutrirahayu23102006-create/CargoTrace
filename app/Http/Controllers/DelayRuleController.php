@@ -3,22 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Models\DelayRule;
-use Illuminate\Http\Request;
+use App\Services\AuditLogService;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class DelayRuleController extends Controller
 {
-    // Menampilkan halaman pengaturan delay rules
     public function index(): View
     {
-        // Hanya Admin yang boleh mengakses
         if (auth()->user()->role !== 'admin') {
             abort(403, 'Anda tidak memiliki akses ke pengaturan ini.');
         }
 
-        // Mengambil aturan keterlambatan
-        // Jika belum tersedia, sistem membuat aturan default
         $delayRule = DelayRule::firstOrCreate(
             [],
             [
@@ -31,27 +28,15 @@ class DelayRuleController extends Controller
         return view('settings.delay-rules', compact('delayRule'));
     }
 
-    // Menyimpan perubahan delay rules
     public function update(Request $request): RedirectResponse
     {
-        // Hanya Admin yang boleh mengubah aturan
         if (auth()->user()->role !== 'admin') {
             abort(403, 'Anda tidak memiliki akses untuk mengubah pengaturan ini.');
         }
 
-        // Validasi data
         $validated = $request->validate([
-            'low_max_hours' => [
-                'required',
-                'numeric',
-                'min:0',
-            ],
-
-            'medium_max_hours' => [
-                'required',
-                'numeric',
-                'gt:low_max_hours',
-            ],
+            'low_max_hours' => ['required', 'numeric', 'min:0'],
+            'medium_max_hours' => ['required', 'numeric', 'gt:low_max_hours'],
         ], [
             'low_max_hours.required' => 'Batas LOW wajib diisi.',
             'low_max_hours.numeric' => 'Batas LOW harus berupa angka.',
@@ -61,20 +46,22 @@ class DelayRuleController extends Controller
             'medium_max_hours.gt' => 'Batas MEDIUM harus lebih besar dari batas LOW.',
         ]);
 
-        // Mengambil aturan yang sudah ada
-        $delayRule = DelayRule::first();
+        $delayRule = DelayRule::first() ?? new DelayRule();
+        $old = $delayRule->exists ? $delayRule->toArray() : null;
 
-        // Membuat aturan jika belum tersedia
-        if (!$delayRule) {
-            $delayRule = new DelayRule();
-        }
-
-        // Menyimpan perubahan
         $delayRule->low_max_hours = $validated['low_max_hours'];
         $delayRule->medium_max_hours = $validated['medium_max_hours'];
         $delayRule->updated_by = auth()->id();
-
         $delayRule->save();
+
+        AuditLogService::record(
+            'UPDATED_DELAY_RULE',
+            'DelayRule',
+            $delayRule->id,
+            "Updated delay rule thresholds (LOW <= {$delayRule->low_max_hours}h, MEDIUM <= {$delayRule->medium_max_hours}h)",
+            $old,
+            $delayRule->toArray()
+        );
 
         return redirect()
             ->route('settings.delay-rules')

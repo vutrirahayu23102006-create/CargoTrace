@@ -2,57 +2,159 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Notification;
 use App\Models\Shipment;
 use App\Models\ShipmentException;
+use App\Services\WeatherService;
+use Carbon\Carbon;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
     public function index(): View
     {
-        $totalShipments = Shipment::count();
+        $user = auth()->user();
 
-        $inTransit = Shipment::where(
-            'status',
-            'IN_TRANSIT'
-        )->count();
+        $shipmentQuery = Shipment::query();
 
-        $delivered = Shipment::where(
-            'status',
-            'DELIVERED'
-        )->count();
+        if ($user->role === 'customer') {
+            $shipmentQuery->where('customer_id', $user->id);
+        }
 
-        $openExceptions = ShipmentException::where(
-            'status',
-            'OPEN'
-        )->count();
+        $totalShipments = (clone $shipmentQuery)->count();
 
-        $recentShipments = Shipment::with([
-            'customer',
-            'carrier',
-            'origin',
-            'destination',
-        ])->latest()->take(5)->get();
+        $inTransit = (clone $shipmentQuery)
+            ->where('status', 'IN_TRANSIT')
+            ->count();
 
-        // Mengambil lokasi semua shipment untuk peta Dashboard
-        $allShipments = Shipment::with([
-            'origin',
-            'destination',
-            'trackingEvents.location',
-        ])->get();
+        $delivered = (clone $shipmentQuery)
+            ->where('status', 'DELIVERED')
+            ->count();
+
+        $pendingCount = (clone $shipmentQuery)
+            ->whereIn('status', ['CREATED', 'BOOKED', 'PICKED_UP'])
+            ->count();
+
+        $openExceptions = ShipmentException::where('status', 'OPEN')
+            ->whereHas('shipment', function ($query) use ($user) {
+                if ($user->role === 'customer') {
+                    $query->where('customer_id', $user->id);
+                }
+            })
+            ->count();
+
+        $recentShipments = (clone $shipmentQuery)
+            ->with([
+                'customer',
+                'carrier',
+                'origin',
+                'destination',
+            ])
+            ->latest()
+            ->take(5)
+            ->get();
+
+        // Statistik shipment selama 7 hari terakhir (kompatibilitas).
+        $shipmentTrend = [];
+        $today = Carbon::today();
+
+        for ($i = 6; $i >= 0; $i--) {
+            $date = $today->copy()->subDays($i);
+
+            $shipmentTrend[] = [
+                'label' => $date->format('M d'),
+                'date' => $date->toDateString(),
+                'count' => (clone $shipmentQuery)
+                    ->whereDate('created_at', $date->toDateString())
+                    ->count(),
+            ];
+        }
+
+        // Data Line Chart aktual dari database untuk filter 7D, 30D, dan 90D.
+        $buildPerformanceSeries = function (int $days) use ($shipmentQuery, $today): array {
+            $step = $days === 7 ? 1 : ($days === 30 ? 5 : 15);
+            $series = [];
+
+            for ($offset = $days - 1; $offset >= 0; $offset -= $step) {
+                $end = $today->copy()->subDays($offset)->endOfDay();
+                $start = $today->copy()->subDays(min($days - 1, $offset + $step - 1))->startOfDay();
+
+                $totalBucket = (clone $shipmentQuery)
+                    ->whereBetween('created_at', [$start, $end])
+                    ->count();
+
+                $deliveredBucket = (clone $shipmentQuery)
+                    ->where('status', 'DELIVERED')
+                    ->whereBetween('created_at', [$start, $end])
+                    ->count();
+
+                $pendingBucket = (clone $shipmentQuery)
+                    ->whereIn('status', ['CREATED', 'BOOKED', 'PICKED_UP'])
+                    ->whereBetween('created_at', [$start, $end])
+                    ->count();
+
+                $series[] = [
+                    'label' => $end->format('M d'),
+                    'total' => $totalBucket,
+                    'delivered' => $deliveredBucket,
+                    'pending' => $pendingBucket,
+                ];
+            }
+
+            return $series;
+        };
+
+        $performanceSeries = [
+            '7' => $buildPerformanceSeries(7),
+            '30' => $buildPerformanceSeries(30),
+            '90' => $buildPerformanceSeries(90),
+        ];
+
+        // Statistik shipment 6 bulan terakhir.
+        $monthlyStats = [];
+        for ($i = 5; $i >= 0; $i--) {
+            $month = Carbon::now()->startOfMonth()->subMonths($i);
+            $monthlyStats[] = [
+                'label' => $month->format('M'),
+                'count' => (clone $shipmentQuery)
+                    ->whereYear('created_at', $month->year)
+                    ->whereMonth('created_at', $month->month)
+                    ->count(),
+            ];
+        }
+
+        // Jumlah shipment berdasarkan status.
+        $statusBreakdown = [
+            'CREATED' => (clone $shipmentQuery)->where('status', 'CREATED')->count(),
+            'BOOKED' => (clone $shipmentQuery)->where('status', 'BOOKED')->count(),
+            'PICKED_UP' => (clone $shipmentQuery)->where('status', 'PICKED_UP')->count(),
+            'IN_TRANSIT' => $inTransit,
+            'DELIVERED' => $delivered,
+        ];
+
+        // Data lokasi aktual dari database untuk 3D Globe & Peta.
+        $allShipments = (clone $shipmentQuery)
+            ->with([
+                'customer',
+                'carrier',
+                'origin',
+                'destination',
+                'trackingEvents.location',
+            ])
+            ->get();
 
         $mapPoints = [];
+        $globeRoutes = [];
 
         foreach ($allShipments as $shipment) {
             $addMapPoint = function ($location, string $label, string $type) use (&$mapPoints, $shipment) {
-                if (
-                    $location &&
-                    $location->latitude !== null &&
-                    $location->longitude !== null
-                ) {
+                if ($location && $location->latitude !== null && $location->longitude !== null) {
                     $mapPoints[] = [
+                        'id' => $shipment->id,
                         'label' => $label,
                         'shipment' => $shipment->shipment_number,
+                        'status' => $shipment->status,
+                        'carrier' => $shipment->carrier->name ?? '-',
                         'type' => $type,
                         'city' => $location->city,
                         'country' => $location->country,
@@ -62,34 +164,95 @@ class DashboardController extends Controller
                 }
             };
 
-            $addMapPoint(
-                $shipment->origin,
-                'Origin',
-                'origin'
-            );
+            $addMapPoint($shipment->origin, 'Origin', 'origin');
 
+            $checkpoints = [];
             foreach ($shipment->trackingEvents->sortBy('event_time') as $event) {
                 $addMapPoint(
                     $event->location,
                     'Tracking: ' . str_replace('_', ' ', $event->status),
                     'tracking'
                 );
+
+                if ($event->location && $event->location->latitude !== null && $event->location->longitude !== null) {
+                    $checkpoints[] = [
+                        'city' => $event->location->city,
+                        'country' => $event->location->country,
+                        'lat' => (float) $event->location->latitude,
+                        'lng' => (float) $event->location->longitude,
+                        'status' => $event->status,
+                        'time' => optional($event->event_time)->format('d M Y H:i'),
+                    ];
+                }
             }
 
-            $addMapPoint(
-                $shipment->destination,
-                'Destination',
-                'destination'
+            $addMapPoint($shipment->destination, 'Destination', 'destination');
+
+            if (
+                $shipment->origin && $shipment->origin->latitude !== null && $shipment->origin->longitude !== null &&
+                $shipment->destination && $shipment->destination->latitude !== null && $shipment->destination->longitude !== null
+            ) {
+                $globeRoutes[] = [
+                    'id' => $shipment->id,
+                    'shipment_number' => $shipment->shipment_number,
+                    'status' => $shipment->status,
+                    'carrier' => $shipment->carrier->name ?? '-',
+                    'customer' => $shipment->customer->name ?? '-',
+                    'origin' => [
+                        'city' => $shipment->origin->city,
+                        'country' => $shipment->origin->country,
+                        'lat' => (float) $shipment->origin->latitude,
+                        'lng' => (float) $shipment->origin->longitude,
+                    ],
+                    'destination' => [
+                        'city' => $shipment->destination->city,
+                        'country' => $shipment->destination->country,
+                        'lat' => (float) $shipment->destination->latitude,
+                        'lng' => (float) $shipment->destination->longitude,
+                    ],
+                    'checkpoints' => $checkpoints,
+                ];
+            }
+        }
+
+        $unreadNotificationsCount = Notification::where('user_id', $user->id)
+            ->whereNull('read_at')
+            ->count();
+
+        // Prediksi cuaca tujuan pengiriman terbaru menggunakan WeatherService (Open-Meteo).
+        $weatherTarget = $recentShipments->first()?->destination
+            ?? $allShipments->first()?->destination;
+        $destinationWeather = null;
+
+        if ($weatherTarget && $weatherTarget->latitude !== null && $weatherTarget->longitude !== null) {
+            $weatherData = app(WeatherService::class)->getCurrentWeather(
+                (float) $weatherTarget->latitude,
+                (float) $weatherTarget->longitude
             );
+
+            if ($weatherData) {
+                $destinationWeather = array_merge($weatherData, [
+                    'city' => $weatherTarget->city,
+                    'country' => $weatherTarget->country,
+                ]);
+            }
         }
 
         return view('dashboard', compact(
             'totalShipments',
             'inTransit',
             'delivered',
+            'pendingCount',
             'openExceptions',
             'recentShipments',
-            'mapPoints'
+            'mapPoints',
+            'globeRoutes',
+            'shipmentTrend',
+            'performanceSeries',
+            'monthlyStats',
+            'statusBreakdown',
+            'unreadNotificationsCount',
+            'destinationWeather'
         ));
     }
 }

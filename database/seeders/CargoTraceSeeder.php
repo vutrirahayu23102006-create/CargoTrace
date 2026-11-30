@@ -21,7 +21,7 @@ class CargoTraceSeeder extends Seeder
             ['email' => 'admin@cargotrace.test'],
             [
                 'name' => 'CargoTrace Admin',
-                'password' => Hash::make('Admin123!'),
+                'password' => Hash::make('vutri123'),
                 'role' => 'admin',
             ]
         );
@@ -30,7 +30,7 @@ class CargoTraceSeeder extends Seeder
             ['email' => 'operator@cargotrace.test'],
             [
                 'name' => 'CargoTrace Operator',
-                'password' => Hash::make('Operator123!'),
+                'password' => Hash::make('vutri123'),
                 'role' => 'operator',
             ]
         );
@@ -39,7 +39,7 @@ class CargoTraceSeeder extends Seeder
             ['email' => 'vutri@cargotrace.test'],
             [
                 'name' => 'Vutri',
-                'password' => Hash::make('Customer123!'),
+                'password' => Hash::make('vutri123'),
                 'role' => 'customer',
             ]
         );

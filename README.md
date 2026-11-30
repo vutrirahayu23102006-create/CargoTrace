@@ -1,59 +1,181 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# CargoTrace
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+CargoTrace is a web-based shipment tracking and logistics management system built with Laravel. It helps administrators, logistics operators, and customers monitor shipment information, tracking progress, estimated arrival times, and shipment exceptions.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- User authentication and role-based access control.
+- Dashboard with shipment statistics and monitoring.
+- Shipment creation, listing, searching, filtering, and details.
+- Shipment tracking with sequential status validation.
+- Shipment origin, tracking, and destination map visualization.
+- Estimated Time of Arrival (ETA) management.
+- Configurable delay rules.
+- Shipment exception reporting and resolution.
+- REST API protected with Laravel Sanctum.
+- Automated feature and unit tests.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Technology Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.2+
+- Laravel 12
+- MySQL
+- Blade Templates
+- Eloquent ORM
+- Laravel Sanctum
+- Leaflet and OpenStreetMap
+- PHPUnit
 
-## Learning Laravel
+## User Roles
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+| Role | Access |
+|---|---|
+| Admin | Manage shipments, tracking, ETA, delay rules, and exceptions |
+| Logistics Operator | Manage operational shipment activities |
+| Customer | Access shipment information according to assigned permissions |
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Requirements
 
-## Laravel Sponsors
+- PHP 8.2 or newer
+- Composer
+- MySQL
+- Node.js and npm (if frontend assets need to be compiled)
+- Git
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Installation
 
-### Premium Partners
+### 1. Clone the repository
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```bash
+git clone https://github.com/vutrirahayu23102006-create/CargoTrace.git
+cd CargoTrace
+```
 
-## Contributing
+### 2. Install dependencies
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+composer install
+```
 
-## Code of Conduct
+### 3. Configure environment
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-## Security Vulnerabilities
+Update the database configuration in `.env`:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=cargotrace_db
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Use the database credentials configured on your own machine.
+
+### 4. Create the database
+
+Create a MySQL database named `cargotrace_db`, or update `DB_DATABASE` to use another database.
+
+### 5. Run migrations and seeders
+
+```bash
+php artisan migrate --seed
+```
+
+### 6. Start the application
+
+```bash
+php artisan serve
+```
+
+Open the application at:
+
+http://127.0.0.1:8000
+
+## Demo Account
+
+The following account is provided for local demonstration when the project seeder creates it:
+
+| Field | Value |
+|---|---|
+| Email | admin@cargotrace.test |
+| Password | CargoAdmin2026! |
+| Role | Admin |
+
+Change demo credentials before using the application in any public or production environment.
+
+## API Documentation
+
+API documentation is available in:
+
+`docs/API.md`
+
+### Available Endpoints
+
+| Method | Endpoint | Authentication |
+|---|---|---|
+| POST | `/api/login` | Not required |
+| GET | `/api/user` | Bearer Token |
+| GET | `/api/shipments` | Bearer Token |
+| POST | `/api/logout` | Bearer Token |
+
+The API uses Laravel Sanctum personal access tokens.
+
+## Automated Tests
+
+Run the test suite using:
+
+```bash
+php artisan test
+```
+
+The tests cover authentication, API access, shipment creation and validation, tracking status transitions, and delay rule permissions.
+
+## Project Structure
+
+```text
+CargoTrace/
+├── app/
+│   ├── Http/Controllers/
+│   ├── Models/
+│   └── Services/
+├── database/
+│   ├── migrations/
+│   └── seeders/
+├── docs/
+│   └── API.md
+├── resources/
+│   └── views/
+├── routes/
+│   ├── api.php
+│   └── web.php
+├── tests/
+│   ├── Feature/
+│   └── Unit/
+└── README.md
+```
+
+## Security Notes
+
+- Passwords are stored using Laravel password hashing.
+- Protected web routes require authentication.
+- API endpoints use Sanctum Bearer Token authentication.
+- Shipment operations include role-based authorization.
+- Input data is validated before processing.
+- Environment secrets must remain outside version control.
+- Never publish `.env` files or personal API tokens.
+
+## Known Limitations
+
+- The application is intended for academic demonstration and development.
+- Production deployment requires server configuration, HTTPS, secure credentials, and production database settings.
+- Map visualization depends on available location coordinates and external map services.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project was developed for academic purposes.

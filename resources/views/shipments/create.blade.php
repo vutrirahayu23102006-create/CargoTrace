@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,29 +14,32 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: #f4f7fb;
-            color: #1e293b;
+            background: #F8FAFC;
+            color: #172B4D;
+            min-height: 100vh;
         }
 
         header {
-            background: #10243e;
-            color: white;
-            padding: 22px 35px;
+            background: #FFFFFF;
+            padding: 21px 5%;
+            border-bottom: 1px solid #E8EDF3;
+            box-shadow: 0 2px 10px rgba(23, 43, 77, 0.04);
         }
 
         .logo {
-            font-size: 24px;
-            font-weight: bold;
+            font-size: 25px;
+            font-weight: 800;
+            color: #172B4D;
         }
 
         .logo span {
-            color: #22c7b8;
+            color: #F97316;
         }
 
         .container {
-            max-width: 950px;
-            margin: 35px auto;
-            padding: 0 20px;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 22px;
         }
 
         .heading {
@@ -45,30 +47,49 @@
         }
 
         .heading h1 {
-            font-size: 26px;
-            margin-bottom: 8px;
+            font-size: 29px;
+            margin-bottom: 9px;
+            color: #172B4D;
         }
 
         .heading p {
-            color: #64748b;
+            color: #64748B;
             font-size: 14px;
+            line-height: 1.6;
         }
 
         .form-card {
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+            background: #FFFFFF;
+            padding: 35px;
+            border-radius: 15px;
+            border: 1px solid #E8EDF3;
+            box-shadow: 0 5px 20px rgba(23, 43, 77, 0.05);
+        }
+
+        .form-intro {
+            padding-bottom: 22px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #EEF1F5;
+        }
+
+        .form-intro h2 {
+            font-size: 19px;
+            margin-bottom: 7px;
+        }
+
+        .form-intro p {
+            color: #94A3B8;
+            font-size: 13px;
         }
 
         .form-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 20px;
         }
 
         .field {
-            margin-bottom: 20px;
+            margin-bottom: 5px;
         }
 
         .field.full {
@@ -78,66 +99,111 @@
         label {
             display: block;
             font-size: 13px;
-            font-weight: bold;
+            font-weight: 700;
             margin-bottom: 9px;
+            color: #334155;
         }
 
         input, select {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #dce3ec;
-            border-radius: 7px;
+            padding: 13px 14px;
+            border: 1px solid #DCE3EC;
+            border-radius: 8px;
             font-size: 14px;
-            background: white;
+            background: #FFFFFF;
+            color: #172B4D;
+            transition: 0.2s;
         }
 
         input:focus, select:focus {
             outline: none;
-            border-color: #176b78;
+            border-color: #F97316;
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
+        }
+
+        input::placeholder {
+            color: #A0AEC0;
         }
 
         .error {
-            color: #dc2626;
+            color: #DC2626;
             font-size: 12px;
             margin-top: 6px;
         }
 
         .error-box {
-            background: #fee2e2;
-            color: #991b1b;
-            padding: 14px;
-            border-radius: 8px;
-            margin-bottom: 20px;
+            background: #FEF2F2;
+            color: #991B1B;
+            padding: 15px 18px;
+            border-radius: 9px;
+            border: 1px solid #FECACA;
+            margin-bottom: 24px;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .error-box strong {
+            display: block;
+            margin-bottom: 5px;
         }
 
         .buttons {
             display: flex;
             gap: 12px;
-            margin-top: 10px;
+            margin-top: 30px;
+            padding-top: 23px;
+            border-top: 1px solid #EEF1F5;
+            flex-wrap: wrap;
         }
 
         .btn {
-            padding: 12px 22px;
-            border-radius: 7px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 23px;
+            border-radius: 8px;
             border: none;
             text-decoration: none;
             font-size: 14px;
+            font-weight: 700;
             cursor: pointer;
+            transition: 0.2s;
         }
 
         .btn-save {
-            background: #176b78;
-            color: white;
+            background: #F97316;
+            color: #FFFFFF;
+        }
+
+        .btn-save:hover {
+            background: #EA580C;
         }
 
         .btn-cancel {
-            background: #e2e8f0;
-            color: #334155;
+            background: #FFF7ED;
+            color: #C2410C;
+            border: 1px solid #FED7AA;
+        }
+
+        .btn-cancel:hover {
+            background: #FFEDD5;
+        }
+
+        .required-note {
+            color: #94A3B8;
+            font-size: 12px;
+            margin-top: 20px;
         }
 
         @media(max-width: 650px) {
+            .container {
+                margin: 25px auto;
+                padding: 0 15px;
+            }
+
             .form-grid {
                 grid-template-columns: 1fr;
+                gap: 17px;
             }
 
             .field.full {
@@ -145,7 +211,19 @@
             }
 
             .form-card {
-                padding: 20px;
+                padding: 23px 18px;
+            }
+
+            .heading h1 {
+                font-size: 24px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
             }
         }
     </style>
@@ -161,10 +239,15 @@
 
     <div class="heading">
         <h1>Add New Shipment</h1>
-        <p>Enter shipment information to register a new delivery.</p>
+        <p>Register a new shipment and enter its delivery information.</p>
     </div>
 
     <div class="form-card">
+
+        <div class="form-intro">
+            <h2>Shipment Information</h2>
+            <p>Complete the information below to create a new shipment.</p>
+        </div>
 
         @if ($errors->any())
             <div class="error-box">
@@ -290,6 +373,8 @@
                 </div>
 
             </div>
+
+            <p class="required-note">* Required fields</p>
 
             <div class="buttons">
                 <button type="submit" class="btn btn-save">

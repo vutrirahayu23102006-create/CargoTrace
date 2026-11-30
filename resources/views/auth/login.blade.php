@@ -4,238 +4,660 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | CargoTrace</title>
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             min-height: 100vh;
-            display: flex;
-            background: #f3f6fb;
-            color: #17243a;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+            overflow-x: hidden;
+            color: #FFFFFF;
+            background: #1E1B18;
         }
 
-        .left-panel {
-            width: 50%;
-            background: linear-gradient(145deg, #102c50, #176b87);
-            color: white;
+        /* FULL-BLEED SUNSET LOGISTICS BACKGROUND */
+        .scene-bg {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 0;
+        }
+
+        .scene-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(
+                95deg,
+                rgba(15, 23, 42, 0.72) 0%,
+                rgba(67, 20, 7, 0.36) 42%,
+                rgba(249, 115, 22, 0.14) 100%
+            );
+            z-index: 1;
+        }
+
+        /* DECORATIVE ORANGE WAVE AT BOTTOM-LEFT (LIKE REFERENCE) */
+        .corner-wave {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 340px;
+            height: 190px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* ANIMATED TRANSPORT LAYER OVER FULL SCENE */
+        .transport-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .anim-plane {
+            position: absolute;
+            top: 22%;
+            left: -90px;
+            width: 78px;
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+            animation: flyPlane 15s linear infinite;
+        }
+
+        .anim-ship {
+            position: absolute;
+            bottom: 18%;
+            left: -130px;
+            width: 112px;
+            filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+            animation: sailShip 24s linear infinite;
+        }
+
+        .anim-truck {
+            position: absolute;
+            bottom: 4.5%;
+            left: -110px;
+            width: 96px;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+            animation: driveTruck 14s linear infinite;
+        }
+
+        @keyframes flyPlane {
+            0%   { transform: translateX(-80px) translateY(30px) rotate(-6deg); opacity: 0; }
+            8%   { opacity: 0.95; }
+            50%  { transform: translateX(48vw) translateY(-28px) rotate(-3deg); opacity: 0.95; }
+            90%  { opacity: 0.95; }
+            100% { transform: translateX(108vw) translateY(-60px) rotate(-5deg); opacity: 0; }
+        }
+
+        @keyframes sailShip {
+            0%   { transform: translateX(-120px) translateY(0px) rotate(0deg); opacity: 0; }
+            6%   { opacity: 0.95; }
+            25%  { transform: translateX(22vw) translateY(-3px) rotate(-1deg); }
+            50%  { transform: translateX(48vw) translateY(2px) rotate(1deg); }
+            75%  { transform: translateX(74vw) translateY(-2px) rotate(-1deg); }
+            94%  { opacity: 0.95; }
+            100% { transform: translateX(105vw) translateY(0px) rotate(0deg); opacity: 0; }
+        }
+
+        @keyframes driveTruck {
+            0%   { transform: translateX(-100px); opacity: 0; }
+            6%   { opacity: 0.96; }
+            94%  { opacity: 0.96; }
+            100% { transform: translateX(105vw); opacity: 0; }
+        }
+
+        /* MAIN FULL-SCREEN LAYOUT */
+        .page-container {
+            position: relative;
+            z-index: 3;
+            min-height: 100vh;
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 36px 48px;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            align-items: center;
+            gap: 40px;
+        }
+
+        /* LEFT BRAND & HERO TEXT */
+        .hero-col {
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            padding: 70px;
+            justify-content: space-between;
+            min-height: 540px;
+            padding: 8px 0;
         }
 
         .brand {
-            font-size: 30px;
-            font-weight: bold;
-            margin-bottom: 55px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
 
-        .brand span {
-            color: #52d6c7;
-        }
-
-        .left-panel h1 {
-            font-size: 43px;
-            line-height: 1.2;
-            margin-bottom: 20px;
-        }
-
-        .left-panel p {
-            color: #d6e6ef;
-            font-size: 16px;
-            line-height: 1.8;
-            max-width: 430px;
-        }
-
-        .right-panel {
-            width: 50%;
+        .brand-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #FB923C, #EA580C);
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 35px;
+            box-shadow: 0 8px 22px rgba(249, 115, 22, 0.45);
+        }
+
+        .brand-title {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #FFFFFF;
+        }
+
+        .brand-title span {
+            color: #FB923C;
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.82);
+            letter-spacing: 0.5px;
+        }
+
+        .hero-copy {
+            max-width: 470px;
+            margin: auto 0;
+        }
+
+        .hero-copy h1 {
+            font-size: 46px;
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -1px;
+            text-shadow: 0 4px 20px rgba(15, 23, 42, 0.45);
+        }
+
+        .hero-copy h1 span {
+            display: block;
+            color: #FB923C;
+        }
+
+        .hero-copy p {
+            margin-top: 16px;
+            font-size: 16px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.92);
+            text-shadow: 0 2px 10px rgba(15, 23, 42, 0.5);
+        }
+
+        .hero-spacer {
+            height: 40px;
+        }
+
+        /* FLOATING WHITE LOGIN CARD */
+        .card-col {
+            display: flex;
+            justify-content: flex-end;
         }
 
         .login-card {
             width: 100%;
-            max-width: 420px;
-            background: white;
-            padding: 42px;
-            border-radius: 16px;
-            box-shadow: 0 10px 35px rgba(20, 40, 70, 0.08);
+            max-width: 410px;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 22px;
+            padding: 34px 30px 28px;
+            color: #0F172A;
+            box-shadow: 0 24px 64px rgba(15, 23, 42, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.7);
         }
 
         .login-card h2 {
-            font-size: 28px;
-            margin-bottom: 10px;
+            font-size: 26px;
+            font-weight: 800;
+            color: #0F172A;
+            letter-spacing: -0.5px;
         }
 
-        .subtitle {
-            color: #7b8798;
-            margin-bottom: 30px;
-            font-size: 14px;
+        .login-card .subtitle {
+            margin-top: 4px;
+            font-size: 13.5px;
+            color: #64748B;
+            margin-bottom: 22px;
         }
 
-        .form-group {
-            margin-bottom: 20px;
+        .alert-error {
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: #B91C1C;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            margin-bottom: 16px;
         }
 
-        label {
-            display: block;
-            font-size: 14px;
-            font-weight: bold;
-            margin-bottom: 9px;
-        }
-
-        input {
-            width: 100%;
-            padding: 14px;
-            border: 1px solid #dce3ec;
-            border-radius: 8px;
-            outline: none;
-            font-size: 14px;
-        }
-
-        input:focus {
-            border-color: #176b87;
-        }
-
-        .error {
-            color: #dc3545;
-            font-size: 13px;
-            margin-top: 7px;
-        }
-
-        .success {
-            background: #e6f7ee;
-            color: #18794e;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 18px;
-            font-size: 13px;
-        }
-
-        button {
-            width: 100%;
-            padding: 15px;
-            background: #176b87;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 8px;
-        }
-
-        button:hover {
-            background: #12566d;
-        }
-
-        .footer {
-            text-align: center;
-            color: #98a2b3;
+        .alert-info {
+            display: none;
+            background: #FFF7ED;
+            border: 1px solid #FED7AA;
+            color: #9A3412;
+            padding: 10px 12px;
+            border-radius: 10px;
             font-size: 12px;
-            margin-top: 30px;
+            margin-bottom: 14px;
         }
 
-        @media (max-width: 768px) {
-            .left-panel {
-                display: none;
-            }
+        .field {
+            margin-bottom: 14px;
+        }
 
-            .right-panel {
-                width: 100%;
-                padding: 20px;
-            }
+        .input-group {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
 
-            .login-card {
-                padding: 30px 24px;
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            color: #94A3B8;
+            width: 17px;
+            height: 17px;
+            pointer-events: none;
+        }
+
+        .input-group input {
+            width: 100%;
+            height: 46px;
+            padding: 0 42px 0 42px;
+            border-radius: 10px;
+            border: 1.5px solid #E2E8F0;
+            background: #FFFFFF;
+            font-size: 13.5px;
+            color: #0F172A;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #F97316;
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.14);
+        }
+
+        .toggle-btn {
+            position: absolute;
+            right: 12px;
+            background: none;
+            border: none;
+            color: #94A3B8;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 4px;
+        }
+
+        .toggle-btn:hover {
+            color: #EA580C;
+        }
+
+        .form-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 6px 0 18px;
+            font-size: 12.5px;
+            color: #475569;
+        }
+
+        .remember-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+        }
+
+        .remember-label input {
+            accent-color: #F97316;
+            width: 15px;
+            height: 15px;
+        }
+
+        .forgot-link {
+            color: #F97316;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        .submit-btn {
+            width: 100%;
+            height: 46px;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #FB923C 0%, #EA580C 100%);
+            color: #FFFFFF;
+            font-size: 14.5px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 10px 24px rgba(234, 88, 12, 0.35);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 28px rgba(234, 88, 12, 0.42);
+        }
+
+        .or-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 16px 0;
+            color: #94A3B8;
+            font-size: 12px;
+        }
+
+        .or-divider::before,
+        .or-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #E2E8F0;
+        }
+
+        .google-btn {
+            width: 100%;
+            height: 44px;
+            border-radius: 999px;
+            border: 1.5px solid #E2E8F0;
+            background: #FFFFFF;
+            color: #334155;
+            font-size: 13.5px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background 0.15s;
+        }
+
+        .google-btn:hover {
+            background: #F8FAFC;
+        }
+
+        .card-footer {
+            margin-top: 16px;
+            text-align: center;
+            font-size: 12px;
+            color: #64748B;
+        }
+
+        .card-footer span {
+            color: #EA580C;
+            font-weight: 700;
+        }
+
+        /* COMPACT EMAIL-ONLY DEMO PILLS */
+        .demo-box {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed #E2E8F0;
+        }
+
+        .demo-title {
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #94A3B8;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .demo-pills {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+
+        .demo-pill {
+            padding: 6px 4px;
+            border-radius: 8px;
+            border: 1px solid #FED7AA;
+            background: #FFF7ED;
+            color: #9A3412;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s;
+        }
+
+        .demo-pill:hover {
+            background: #FFEDD5;
+            border-color: #F97316;
+        }
+
+        @media (max-width: 960px) {
+            .page-container {
+                grid-template-columns: 1fr;
+                padding: 28px 20px;
+            }
+            .hero-col {
+                min-height: auto;
+                gap: 20px;
+            }
+            .hero-copy h1 {
+                font-size: 34px;
+            }
+            .card-col {
+                justify-content: center;
             }
         }
     </style>
 </head>
-
 <body>
+    <img src="{{ asset('images/cargotrace-login-bg.jpg') }}"
+         alt="CargoTrace Global Logistics"
+         class="scene-bg">
+    <div class="scene-overlay"></div>
 
-    <section class="left-panel">
-        <div class="brand">Cargo<span>Trace</span></div>
+    {{-- Decorative Bottom-Left Orange Wave --}}
+    <svg class="corner-wave" viewBox="0 0 340 190" fill="none" aria-hidden="true">
+        <path d="M0 40C75 45 95 130 180 140C245 148 285 168 340 190H0V40Z" fill="#F97316" fill-opacity="0.92"/>
+        <path d="M0 95C60 100 90 155 170 165C225 172 260 182 300 190H0V95Z" fill="#FB923C" fill-opacity="0.75"/>
+    </svg>
 
-        <h1>Global Shipment Visibility & Tracking</h1>
+    {{-- Animated Plane, Ship & Truck --}}
+    <div class="transport-layer" aria-hidden="true">
+        <svg class="anim-plane" viewBox="0 0 64 32" fill="none">
+            <path d="M6 18L22 14L34 4L40 5L34 14L52 12L58 8L61 9L56 15L60 20L56 21L50 17L32 19L24 28L19 27L22 19L8 21L4 19L6 18Z" fill="#FFFFFF"/>
+            <path d="M26 16L48 14" stroke="#F97316" stroke-width="2" stroke-linecap="round"/>
+        </svg>
 
-        <p>
-            Monitor your shipments, track delivery progress,
-            and stay informed about every important movement
-            of your cargo across the world.
-        </p>
-    </section>
+        <svg class="anim-ship" viewBox="0 0 96 42" fill="none">
+            <rect x="26" y="14" width="14" height="10" rx="1.5" fill="#F97316"/>
+            <rect x="42" y="14" width="14" height="10" rx="1.5" fill="#38BDF8"/>
+            <rect x="34" y="5" width="14" height="9" rx="1.5" fill="#FACC15"/>
+            <rect x="60" y="9" width="10" height="15" rx="1.5" fill="#FFFFFF"/>
+            <path d="M8 24H86L78 37H16L8 24Z" fill="#0F172A" stroke="#FDBA74" stroke-width="1.5"/>
+        </svg>
 
-    <section class="right-panel">
-        <div class="login-card">
+        <svg class="anim-truck" viewBox="0 0 88 36" fill="none">
+            <rect x="4" y="6" width="48" height="20" rx="3" fill="#F97316"/>
+            <rect x="8" y="10" width="22" height="4" rx="1" fill="#FFEDD5"/>
+            <path d="M52 12H70L79 19V26H52V12Z" fill="#FFFFFF"/>
+            <path d="M56 15H67L73 20H56V15Z" fill="#38BDF8"/>
+            <circle cx="18" cy="28" r="5" fill="#0F172A" stroke="#CBD5E1" stroke-width="2"/>
+            <circle cx="42" cy="28" r="5" fill="#0F172A" stroke="#CBD5E1" stroke-width="2"/>
+            <circle cx="67" cy="28" r="5" fill="#0F172A" stroke="#CBD5E1" stroke-width="2"/>
+        </svg>
+    </div>
 
-            <h2>Welcome Back</h2>
-
-            <p class="subtitle">
-                Sign in to access your CargoTrace account.
-            </p>
-
-            @if (session('success'))
-                <div class="success">
-                    {{ session('success') }}
+    <main class="page-container">
+        {{-- LEFT BRAND & HEADLINE --}}
+        <section class="hero-col">
+            <div class="brand">
+                <div class="brand-logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 2L11 13"/>
+                        <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+                    </svg>
                 </div>
-            @endif
-
-            @if ($errors->any())
-                <div class="error" style="margin-bottom: 18px;">
-                    {{ $errors->first() }}
+                <div>
+                    <div class="brand-title">Cargo<span>Trace</span></div>
+                    <div class="brand-sub">Track &bull; Monitor &bull; Deliver</div>
                 </div>
-            @endif
-
-            <form method="POST" action="{{ url('/login') }}">
-                @csrf
-
-                <div class="form-group">
-                    <label for="email">Email Address</label>
-
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        value="{{ old('email') }}"
-                        placeholder="Enter your email"
-                        required
-                        autofocus
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="password">Password</label>
-
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Enter your password"
-                        required
-                    >
-                </div>
-
-                <button type="submit">
-                    Sign In
-                </button>
-            </form>
-
-            <div class="footer">
-                © 2026 CargoTrace. Global Shipment Tracking System.
             </div>
 
-        </div>
-    </section>
+            <div class="hero-copy">
+                <h1>
+                    Global Shipment
+                    <span>Tracking Platform</span>
+                </h1>
+                <p>
+                    Track your shipments in real-time and manage your logistics with ease.
+                </p>
+            </div>
 
+            <div class="hero-spacer"></div>
+        </section>
+
+        {{-- RIGHT FLOATING WHITE CARD --}}
+        <section class="card-col">
+            <div class="login-card">
+                <h2>Welcome Back!</h2>
+                <p class="subtitle">Sign in to your CargoTrace account</p>
+
+                @if ($errors->any())
+                    <div class="alert-error">
+                        {{ $errors->first() }}
+                    </div>
+                @endif
+
+                <div id="infoNotice" class="alert-info"></div>
+
+                <form method="POST" action="{{ route('login') }}">
+                    @csrf
+
+                    <div class="field">
+                        <div class="input-group">
+                            <svg class="input-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                value="{{ old('email') }}"
+                                placeholder="Email Address"
+                                autocomplete="email"
+                                required
+                                autofocus
+                            >
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <div class="input-group">
+                            <svg class="input-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Password"
+                                autocomplete="current-password"
+                                required
+                            >
+                            <button type="button" class="toggle-btn" onclick="togglePassword()" aria-label="Toggle password visibility">
+                                <svg id="eyeIcon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <label class="remember-label">
+                            <input type="checkbox" name="remember" value="1" {{ old('remember') ? 'checked' : '' }}>
+                            Remember Me
+                        </label>
+                        <a class="forgot-link" onclick="showNotice('Please contact your CargoTrace Admin to reset your password.')">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 2L11 13"/>
+                            <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+                        </svg>
+                        Login
+                    </button>
+                </form>
+
+                <div class="or-divider">or</div>
+
+                <button type="button" class="google-btn" onclick="showNotice('Google Sign-In is disabled in local mode. Please sign in with your CargoTrace email and password.')">
+                    <svg width="18" height="18" viewBox="0 0 24 24">
+                        <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.2-1.4 3.6-5.4 3.6-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.1 14.6 2.2 12 2.2 6.6 2.2 2.2 6.6 2.2 12s4.4 9.8 9.8 9.8c5.7 0 9.4-4 9.4-9.6 0-.6-.1-1.1-.2-2H12z"/>
+                    </svg>
+                    Continue with Google
+                </button>
+
+                <div class="card-footer">
+                    Don't have an account? <span>Contact Admin</span>
+                </div>
+
+                {{-- Email-only quick fill (NO password auto-fill) --}}
+                <div class="demo-box">
+                    <div class="demo-title">Quick Fill Email (Password Manual)</div>
+                    <div class="demo-pills">
+                        <button type="button" class="demo-pill" onclick="fillEmail('admin@cargotrace.test')">Admin</button>
+                        <button type="button" class="demo-pill" onclick="fillEmail('operator@cargotrace.test')">Operator</button>
+                        <button type="button" class="demo-pill" onclick="fillEmail('vutri@cargotrace.test')">Customer</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function togglePassword() {
+            const input = document.getElementById('password');
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        function fillEmail(email) {
+            document.getElementById('email').value = email;
+            const pass = document.getElementById('password');
+            pass.value = '';
+            pass.focus();
+        }
+
+        function showNotice(msg) {
+            const el = document.getElementById('infoNotice');
+            el.textContent = msg;
+            el.style.display = 'block';
+        }
+    </script>
 </body>
 </html>
