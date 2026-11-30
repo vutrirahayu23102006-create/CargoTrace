@@ -192,11 +192,20 @@ class DashboardController extends Controller
                 $shipment->origin && $shipment->origin->latitude !== null && $shipment->origin->longitude !== null &&
                 $shipment->destination && $shipment->destination->latitude !== null && $shipment->destination->longitude !== null
             ) {
+                $carrierName = strtolower($shipment->carrier->name ?? '');
+                $transportMode = str_contains($carrierName, 'maersk') || str_contains($carrierName, 'sea')
+                    ? 'ship'
+                    : (str_contains($carrierName, 'jne') || str_contains($carrierName, 'truck') || str_contains($carrierName, 'land')
+                        ? 'truck'
+                        : 'plane');
+
                 $globeRoutes[] = [
                     'id' => $shipment->id,
                     'shipment_number' => $shipment->shipment_number,
                     'status' => $shipment->status,
                     'carrier' => $shipment->carrier->name ?? '-',
+                    'transport_mode' => $transportMode,
+                    'cargo_type' => $shipment->cargo_type,
                     'customer' => $shipment->customer->name ?? '-',
                     'origin' => [
                         'city' => $shipment->origin->city,
@@ -238,6 +247,59 @@ class DashboardController extends Controller
             }
         }
 
+        // Route Group A, B, C KPI & Configuration
+        $deliveredCount = $allShipments->where('status', 'DELIVERED')->count();
+        $onTimeCount = $allShipments->where('status', 'DELIVERED')->filter(function ($s) {
+            return !$s->actual_delivered_at || !$s->expected_arrival_at || $s->actual_delivered_at->lte($s->expected_arrival_at);
+        })->count();
+        $onTimeRate = $deliveredCount > 0 ? round(($onTimeCount / $deliveredCount) * 100, 1) : 100.0;
+
+        $delayedHoursList = $allShipments->map(function ($s) {
+            if ($s->estimated_arrival_at && $s->expected_arrival_at && $s->estimated_arrival_at->gt($s->expected_arrival_at)) {
+                return $s->expected_arrival_at->diffInHours($s->estimated_arrival_at);
+            }
+            return null;
+        })->filter()->values();
+        $avgDelayHours = $delayedHoursList->count() > 0 ? round($delayedHoursList->avg(), 1) : 0;
+
+        $resolvedExceptions = ShipmentException::where('status', 'RESOLVED')
+            ->whereNotNull('detected_at')
+            ->whereNotNull('resolved_at')
+            ->get();
+        $avgResolutionHours = $resolvedExceptions->count() > 0
+            ? round($resolvedExceptions->avg(fn ($ex) => $ex->detected_at->diffInHours($ex->resolved_at)), 1)
+            : 8.0;
+
+        $routeGroups = [
+            [
+                'code' => 'Group A',
+                'color' => '#1E3A8A',
+                'route' => 'Southeast Asia → Europe',
+                'threshold' => '12h',
+                'exception' => 'Customs Hold',
+                'kpi_label' => 'On-Time Delivery Rate',
+                'kpi_value' => $onTimeRate . '%',
+            ],
+            [
+                'code' => 'Group B',
+                'color' => '#0D9488',
+                'route' => 'Asia → North America',
+                'threshold' => '18h',
+                'exception' => 'Weather Delay',
+                'kpi_label' => 'Average Delay Duration',
+                'kpi_value' => $avgDelayHours . 'h',
+            ],
+            [
+                'code' => 'Group C',
+                'color' => '#EA580C',
+                'route' => 'Southeast Asia → Australia',
+                'threshold' => '24h',
+                'exception' => 'Documentation Issue',
+                'kpi_label' => 'Exception Resolution Time',
+                'kpi_value' => $avgResolutionHours . 'h',
+            ],
+        ];
+
         return view('dashboard', compact(
             'totalShipments',
             'inTransit',
@@ -252,7 +314,8 @@ class DashboardController extends Controller
             'monthlyStats',
             'statusBreakdown',
             'unreadNotificationsCount',
-            'destinationWeather'
+            'destinationWeather',
+            'routeGroups'
         ));
     }
 }

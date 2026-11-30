@@ -955,6 +955,32 @@
         </div>
     </section>
 
+    {{-- ROUTE GROUP CONFIGURATION & KPI (GROUPS A, B, C) --}}
+    @if(!empty($routeGroups))
+    <section style="margin-bottom:16px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:10px;flex-wrap:wrap;">
+            <div style="font-size:14px;font-weight:800;color:#2B1912;">Route Group Configuration &amp; KPI</div>
+            <div style="font-size:11.5px;color:#6E5246;font-weight:600;">Group A (Europe) &bull; Group B (North America) &bull; Group C (Australia)</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;">
+            @foreach($routeGroups as $rg)
+                <div style="background:#FFFFFF;border:1px solid #FDE4D2;border-left:5px solid {{ $rg['color'] }};border-radius:14px;padding:14px 16px;box-shadow:0 4px 14px rgba(154,52,18,0.05);">
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                        <span style="font-size:14px;font-weight:800;color:#2B1912;">{{ $rg['code'] }}</span>
+                        <span style="font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:#FFF7ED;color:{{ $rg['color'] }};border:1px solid #FED7AA;">{{ $rg['kpi_value'] }}</span>
+                    </div>
+                    <div style="font-size:12px;color:#4B362E;line-height:1.65;">
+                        <div><strong>Route:</strong> <span>{{ $rg['route'] }}</span></div>
+                        <div><strong>Delay Threshold:</strong> <span>{{ $rg['threshold'] }}</span></div>
+                        <div><strong>Main Exception:</strong> <span>{{ $rg['exception'] }}</span></div>
+                        <div><strong>KPI:</strong> <span>{{ $rg['kpi_label'] }}</span></div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </section>
+    @endif
+
     {{-- MIDDLE: ROUTE OVERVIEW (3D GLOBE + WEATHER) + RECENT SHIPMENTS --}}
     <section class="mid-grid">
         <div class="card">
@@ -984,6 +1010,7 @@
                     <div class="legend-item"><span class="legend-dot" style="background:#22C55E;"></span> Origin</div>
                     <div class="legend-item"><span class="legend-dot" style="background:#3B82F6;"></span> Checkpoint</div>
                     <div class="legend-item"><span class="legend-dot" style="background:#EF4444;"></span> Destination</div>
+                    <div class="legend-item" style="margin-top:2px;padding-top:3px;border-top:1px solid #FDE4D2;">🚢 Ship &bull; ✈️ Plane &bull; 🚛 Truck</div>
                 </div>
                 <div class="globe-controls">
                     <button type="button" id="btnToggleRotate" class="globe-ctrl-btn" aria-label="Pause/Resume Rotation" title="Pause / Resume Rotation">&#10074;&#10074;</button>
@@ -991,8 +1018,8 @@
                     <button type="button" id="btnZoomOut" class="globe-ctrl-btn" aria-label="Zoom Out" title="Zoom Out">&minus;</button>
                     <button type="button" id="btnResetGlobe" class="globe-ctrl-btn globe-reset-btn" aria-label="Reset View" title="Reset View">Reset</button>
                 </div>
-                <div style="position:absolute;bottom:10px;left:10px;z-index:10;background:rgba(15,26,46,0.72);color:#E2E8F0;font-size:10px;font-weight:600;padding:4px 9px;border-radius:999px;pointer-events:none;border:1px solid rgba(255,255,255,0.12);">
-                    🌐 Drag 360° &bull; Scroll Zoom &bull; Click Country/Pin
+                <div id="globeZoomBadge" style="position:absolute;bottom:10px;left:10px;z-index:10;background:rgba(15,26,46,0.78);color:#E2E8F0;font-size:10px;font-weight:700;padding:4px 9px;border-radius:999px;pointer-events:none;border:1px solid rgba(255,255,255,0.14);">
+                    🌐 Drag 360° &bull; Zoom: Global
                 </div>
                 <div id="globePinPopup"></div>
             </div>
@@ -1215,7 +1242,24 @@ function getScaledLabelSize(d, alt) {
     if (d.type === 'sea') return 1.15 * scale;
     if (d.type === 'country') return 0.9 * scale;
     if (d.type === 'region') return 0.78 * scale;
+    if (d.type === 'port') return 0.66 * scale;
     return 0.72 * scale;
+}
+
+let allDashboardLabels = [...dashboardLabels];
+function updateDashboardZoomLabels(alt) {
+    const curAlt = typeof alt === 'number' ? alt : (world.pointOfView()?.altitude || 1.9);
+    const filtered = typeof window.filterLabelsByZoom === 'function'
+        ? window.filterLabelsByZoom(allDashboardLabels, curAlt)
+        : allDashboardLabels;
+    world
+        .labelsData(filtered)
+        .labelSize(d => getScaledLabelSize(d, curAlt));
+    const badge = document.getElementById('globeZoomBadge');
+    if (badge) {
+        const lvl = curAlt <= 1.25 ? 'Local Ports & Cities' : (curAlt <= 2.1 ? 'Regional Detail' : 'Global');
+        badge.textContent = '🌐 Drag 360° • Zoom: ' + lvl;
+    }
 }
 
 let hoveredPoly = null;
@@ -1240,13 +1284,13 @@ const world = Globe()(globeEl)
     .pointAltitude(0.06)
     .pointRadius('size')
     .pointLabel(d => '<div style="background:#2B1912;color:#FFF;padding:5px 9px;border-radius:7px;font-size:11px;"><strong>'+d.shipment+'</strong> ('+d.label+')<br>'+d.city+', '+d.country+'</div>')
-    .labelsData(dashboardLabels)
+    .labelsData(typeof window.filterLabelsByZoom === 'function' ? window.filterLabelsByZoom(allDashboardLabels, initPov.altitude) : allDashboardLabels)
     .labelLat('lat')
     .labelLng('lng')
     .labelText('label')
     .labelSize(d => getScaledLabelSize(d, initPov.altitude))
     .labelDotRadius(d => (d.type === 'sea' || d.type === 'country' || d.type === 'region') ? 0 : 0.22)
-    .labelColor(d => d.type === 'sea' ? 'rgba(186,230,253,0.92)' : (d.type === 'country' ? 'rgba(254,243,199,0.94)' : '#FFFFFF'))
+    .labelColor(d => d.type === 'sea' ? 'rgba(186,230,253,0.92)' : (d.type === 'country' ? 'rgba(254,243,199,0.94)' : (d.type === 'port' ? '#FDBA74' : '#FFFFFF')))
     .labelResolution(2)
     .onPointClick(d => {
         popupEl.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;"><strong style="color:#DC2626;">'+d.shipment+'</strong><button onclick="document.getElementById(\'globePinPopup\').style.display=\'none\'" style="border:none;background:none;font-weight:800;cursor:pointer;color:#6E5246;">&times;</button></div><div><strong>'+d.label+':</strong> '+d.city+', '+d.country+'</div><div style="color:#6E5246;margin:2px 0 5px;">Carrier: '+d.carrier+' &bull; '+d.status.replace('_',' ')+'</div><a href="/shipments/'+d.shipmentId+'" style="color:#EA580C;font-weight:700;text-decoration:none;">View Detail &rarr;</a>';
@@ -1261,10 +1305,11 @@ if (typeof window.loadWorldCountries === 'function') {
             .filter(f => f.properties && f.properties.name)
             .map(f => {
                 const c = window.getGeoCentroid(f);
-                return { lat: c.lat, lng: c.lng, label: f.properties.name, type: 'country' };
+                return { lat: c.lat, lng: c.lng, label: f.properties.name, type: 'country', tier: 1 };
             });
+        allDashboardLabels = [...dashboardLabels, ...countryLabels];
+        updateDashboardZoomLabels(world.pointOfView()?.altitude || initPov.altitude);
         world
-            .labelsData([...dashboardLabels, ...countryLabels])
             .polygonsData(features)
             .polygonCapColor(d => d === hoveredPoly ? 'rgba(251,146,60,0.35)' : 'rgba(255,255,255,0.01)')
             .polygonSideColor(() => 'rgba(255,255,255,0.04)')
@@ -1405,14 +1450,28 @@ let lastLabelAlt = initPov.altitude;
 let labelZoomTimer = null;
 ctrl.addEventListener('change', () => {
     const curAlt = world.pointOfView().altitude;
-    if (Math.abs(curAlt - lastLabelAlt) > 0.15 && !labelZoomTimer) {
+    if (Math.abs(curAlt - lastLabelAlt) > 0.12 && !labelZoomTimer) {
         labelZoomTimer = setTimeout(() => {
             lastLabelAlt = world.pointOfView().altitude;
-            world.labelSize(d => getScaledLabelSize(d, lastLabelAlt));
+            updateDashboardZoomLabels(lastLabelAlt);
             labelZoomTimer = null;
-        }, 180);
+        }, 140);
     }
 });
+
+if (typeof window.startRouteVehicleAnimation === 'function') {
+    window.startRouteVehicleAnimation(world, globeRoutes, d => {
+        ctrl.autoRotate = false;
+        const modeText = d.mode === 'ship' ? 'Sea Freight (Ship)' : (d.mode === 'truck' ? 'Land Freight (Truck)' : 'Air Freight (Plane)');
+        popupEl.innerHTML =
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;"><strong style="color:#DC2626;">' + d.icon + ' ' + d.shipment + '</strong><button onclick="document.getElementById(\'globePinPopup\').style.display=\'none\'" style="border:none;background:none;font-weight:800;cursor:pointer;color:#6E5246;">&times;</button></div>' +
+            '<div><strong>Route:</strong> ' + d.originCity + ' &rarr; ' + d.destCity + ', ' + d.destCountry + '</div>' +
+            '<div style="color:#6E5246;margin:2px 0 5px;">' + modeText + ' &bull; ' + d.carrier + '</div>' +
+            '<a href="/shipments/' + d.id + '" style="color:#EA580C;font-weight:700;text-decoration:none;">View Detail &rarr;</a>';
+        popupEl.style.display = 'block';
+        world.pointOfView({ lat: d.lat, lng: d.lng, altitude: 1.1 }, 600);
+    });
+}
 
 globeEl.addEventListener('mouseenter', () => { ctrl.autoRotate = false; });
 globeEl.addEventListener('mouseleave', () => { ctrl.autoRotate = true; });
@@ -1420,15 +1479,20 @@ globeEl.addEventListener('touchstart', () => { ctrl.autoRotate = false; }, { pas
 
 document.getElementById('btnZoomIn').addEventListener('click', () => {
     const p = world.pointOfView();
-    world.pointOfView({ lat: p.lat, lng: p.lng, altitude: Math.max(0.18, p.altitude * 0.72) }, 350);
+    const nextAlt = Math.max(0.18, p.altitude * 0.72);
+    world.pointOfView({ lat: p.lat, lng: p.lng, altitude: nextAlt }, 350);
+    setTimeout(() => updateDashboardZoomLabels(nextAlt), 360);
 });
 document.getElementById('btnZoomOut').addEventListener('click', () => {
     const p = world.pointOfView();
-    world.pointOfView({ lat: p.lat, lng: p.lng, altitude: Math.min(3.8, p.altitude * 1.35) }, 350);
+    const nextAlt = Math.min(3.8, p.altitude * 1.35);
+    world.pointOfView({ lat: p.lat, lng: p.lng, altitude: nextAlt }, 350);
+    setTimeout(() => updateDashboardZoomLabels(nextAlt), 360);
 });
 document.getElementById('btnResetGlobe').addEventListener('click', () => {
     popupEl.style.display = 'none';
     world.pointOfView(initPov, 650);
+    setTimeout(() => updateDashboardZoomLabels(initPov.altitude), 660);
 });
 
 document.getElementById('btnToggleRotate')?.addEventListener('click', (e) => {

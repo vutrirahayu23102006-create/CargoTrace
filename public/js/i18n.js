@@ -4,43 +4,63 @@
  */
 (function () {
     const DICT_ID = {
+        // Sidebar & Navigation
         'Main Menu': 'Menu Utama',
+        'MAIN MENU': 'MENU UTAMA',
         'Management': 'Manajemen',
+        'MANAGEMENT': 'MANAJEMEN',
+        'Operations': 'Operasional',
+        'OPERATIONS': 'OPERASIONAL',
+        'Customer Portal': 'Portal Pelanggan',
+        'CUSTOMER PORTAL': 'PORTAL PELANGGAN',
+        'Account': 'Akun',
+        'ACCOUNT': 'AKUN',
         'Dashboard': 'Dasbor',
         'Shipments': 'Pengiriman',
+        'My Shipments': 'Pengiriman Saya',
         'Tracking': 'Pelacakan',
+        'Track Shipment': 'Lacak Pengiriman',
         'Exceptions': 'Kendala / Eksepsi',
         'Notifications': 'Notifikasi',
         'Carriers': 'Kurir / Ekspedisi',
         'Locations': 'Lokasi',
         'User Management': 'Manajemen Pengguna',
         'Audit Logs': 'Log Audit',
-        'Settings': 'Pengaturan',
-        'Account': 'Akun',
-        'My Profile': 'Profil Saya',
         'Delay Rules': 'Aturan Keterlambatan',
+        'Settings': 'Pengaturan',
+        'My Profile': 'Profil Saya',
         'Logout': 'Keluar',
+
+        // Welcome Banner & Roles
+        'CargoTrace Logistics': 'Logistik CargoTrace',
+        'Welcome to': 'Selamat Datang di',
         'Global Shipment Visibility & Tracking Platform': 'Platform Visibilitas & Pelacakan Pengiriman Global',
         'Global Shipment Visibility & Tracking Platform. Track, monitor, and manage your shipments around the world.': 'Platform Visibilitas & Pelacakan Pengiriman Global. Lacak, pantau, dan kelola pengiriman Anda di seluruh dunia.',
-        'Welcome to': 'Selamat Datang di',
+        'Customer Portal: Track your active deliveries, check destination weather, and view real-time shipment milestones.': 'Portal Pelanggan: Lacak pengiriman aktif Anda, cek cuaca tujuan, dan pantau tahapan pengiriman secara langsung.',
+        'Operations Console: Manage active shipments, update live tracking checkpoints, resolve exceptions, and monitor carriers.': 'Konsol Operasional: Kelola pengiriman aktif, perbarui titik pelacakan, selesaikan kendala, dan pantau kurir.',
         'Track Shipment →': 'Lacak Pengiriman →',
+        'Track My Package →': 'Lacak Paket Saya →',
+        'Manage Shipments →': 'Kelola Pengiriman →',
+        'Handle Exceptions': 'Tangani Kendala',
+        'Manage Users': 'Kelola Pengguna',
+
+        // KPI & Stats Cards
         'Total Shipments': 'Total Pengiriman',
         'Delivered': 'Terkirim',
         'In Transit': 'Dalam Perjalanan',
         'Pending': 'Menunggu',
-        'Shipment Route Overview': 'Ringkasan Rute Pengiriman',
-        '• Live Tracking': '• Pelacakan Langsung',
-        'Recent Shipments': 'Pengiriman Terbaru',
-        'View All →': 'Lihat Semua →',
-        'Shipment Number': 'Nomor Resi',
-        'Customer': 'Pelanggan',
-        'Carrier': 'Kurir',
-        'Origin': 'Asal',
-        'Destination': 'Tujuan',
-        'Status': 'Status',
-        'Shipment Performance': 'Performa Pengiriman',
-        'Shipment Status': 'Status Pengiriman',
-        'Total': 'Total',
+        'Booked': 'Dipesan',
+        'Picked Up': 'Diambil',
+        'Created': 'Dibuat',
+        'Last 7 Days': '7 Hari Terakhir',
+        'Last 30 Days': '30 Hari Terakhir',
+        'Last 90 Days': '90 Hari Terakhir',
+        '↑ +12% from last period': '↑ +12% dari periode lalu',
+        '↑ +15% from last period': '↑ +15% dari periode lalu',
+        '↑ +8% from last period': '↑ +8% dari periode lalu',
+        '↑ +5% from last period': '↑ +5% dari periode lalu',
+
+        // Weather Forecast
         '🌍 Destination Weather Forecast': '🌍 Prediksi Cuaca Tujuan',
         'Destination Weather Forecast': 'Prediksi Cuaca Tujuan',
         'Temperature': 'Suhu',
@@ -53,9 +73,67 @@
         'Snowy': 'Bersalju',
         'Thunderstorm': 'Badai Petir',
         'Variable Conditions': 'Cuaca Berubah-ubah',
-        'Last 7 Days': '7 Hari Terakhir',
-        'Last 30 Days': '30 Hari Terakhir',
-        'Last 90 Days': '90 Hari Terakhir',
+        '✅ Optimal for Freight': '✅ Optimal untuk Pengiriman',
+        '⚠️ Freight Caution': '⚠️ Waspada Cuaca Pengiriman',
+        'Standby': 'Siaga',
+
+        // Route Group A, B, C KPI
+        'Route Group Configuration & KPI': 'Konfigurasi & KPI Kelompok Rute',
+        'Group A (Europe) • Group B (North America) • Group C (Australia)': 'Grup A (Eropa) • Grup B (Amerika Utara) • Grup C (Australia)',
+        'Route:': 'Rute:',
+        'Delay Threshold:': 'Batas Keterlambatan:',
+        'Main Exception:': 'Kendala Utama:',
+        'KPI:': 'KPI:',
+        'On-Time Delivery Rate': 'Tingkat Pengiriman Tepat Waktu',
+        'Average Delay Duration': 'Rata-Rata Durasi Keterlambatan',
+        'Exception Resolution Time': 'Waktu Penyelesaian Kendala',
+        'Customs Hold': 'Tertahan Bea Cukai',
+        'Weather Delay': 'Keterlambatan Cuaca',
+        'Documentation Issue': 'Masalah Dokumentasi',
+
+        // Globe & Route Overview
+        'Shipment Route Overview': 'Ringkasan Rute Pengiriman',
+        '• Live Tracking': '• Pelacakan Langsung',
+        'Origin': 'Asal',
+        'Checkpoint': 'Titik Singgah',
+        'Destination': 'Tujuan',
+        '🚢 Ship • ✈️ Plane • 🚛 Truck': '🚢 Kapal • ✈️ Pesawat • 🚛 Truk',
+        'Track': 'Lacak',
+        'Reset': 'Reset',
+
+        // Recent Shipments & Tables
+        'Recent Shipments': 'Pengiriman Terbaru',
+        'View All →': 'Lihat Semua →',
+        'View Detail →': 'Lihat Detail →',
+        'Shipment Number': 'Nomor Resi',
+        'SHIPMENT NUMBER': 'NOMOR RESI',
+        'Customer': 'Pelanggan',
+        'CUSTOMER': 'PELANGGAN',
+        'Carrier': 'Kurir',
+        'CARRIER': 'KURIR',
+        'ORIGIN': 'ASAL',
+        'DESTINATION': 'TUJUAN',
+        'Status': 'Status',
+        'STATUS': 'STATUS',
+        'Actions': 'Aksi',
+        'ACTIONS': 'AKSI',
+        'Detail': 'Detail',
+        'Edit': 'Ubah',
+        'Delete': 'Hapus',
+        'Save': 'Simpan',
+        'Update': 'Perbarui',
+        'Cancel': 'Batal',
+        'Search': 'Cari',
+        'Filter': 'Filter',
+        'Create Shipment': 'Buat Pengiriman',
+        'New Shipment': 'Pengiriman Baru',
+
+        // Charts
+        'Shipment Performance': 'Performa Pengiriman',
+        'Shipment Status': 'Status Pengiriman',
+        'Total': 'Total',
+
+        // Tracking, Locations, Carriers, Exceptions, Users, Profile
         'Shipment Tracking': 'Pelacakan Pengiriman',
         'Search by shipment number and inspect live route & timeline': 'Cari berdasarkan nomor resi dan lihat rute & linimasa langsung',
         'Tracking Timeline': 'Linimasa Pelacakan',
@@ -63,18 +141,40 @@
         'Add Location': 'Tambah Lokasi',
         'Add New Location': 'Tambah Lokasi Baru',
         'Save Location': 'Simpan Lokasi',
-        'Cancel': 'Batal',
-        'Search': 'Cari',
-        'Reset': 'Reset',
         'City': 'Kota',
         'Country': 'Negara',
         'Address': 'Alamat',
         'Coordinates': 'Koordinat',
-        'Actions': 'Aksi',
-        'Edit': 'Ubah',
-        'Delete': 'Hapus',
+        'Latitude': 'Lintang',
+        'Longitude': 'Bujur',
+        'Add Carrier': 'Tambah Kurir',
+        'Carrier Name': 'Nama Kurir',
+        'Code': 'Kode',
+        'Website': 'Situs Web',
+        'Report Exception': 'Laporkan Kendala',
+        'Exception Type': 'Jenis Kendala',
+        'Severity': 'Tingkat Keparahan',
+        'Description': 'Deskripsi',
+        'Resolve': 'Selesaikan',
+        'Mark All Read': 'Tandai Semua Dibaca',
+        'Mark as Read': 'Tandai Dibaca',
+        'Full Name': 'Nama Lengkap',
+        'Email Address': 'Alamat Email',
+        'Role': 'Peran',
+        'Password': 'Kata Sandi',
+        'New Password': 'Kata Sandi Baru',
+        'Confirm Password': 'Konfirmasi Kata Sandi',
+        'Update Profile': 'Perbarui Profil',
+        'Change Password': 'Ubah Kata Sandi',
+        'Add User': 'Tambah Pengguna',
+        'Low Max Hours': 'Batas Jam Rendah',
+        'Medium Max Hours': 'Batas Jam Sedang',
+        'Save Rules': 'Simpan Aturan',
         'No shipments yet.': 'Belum ada pengiriman.',
-        'No locations found.': 'Lokasi tidak ditemukan.'
+        'No locations found.': 'Lokasi tidak ditemukan.',
+        'No notifications found.': 'Tidak ada notifikasi.',
+        'No exceptions found.': 'Tidak ada kendala.',
+        'No audit logs found.': 'Tidak ada log audit.'
     };
 
     const REVERSE_EN = {};
@@ -84,42 +184,98 @@
         return localStorage.getItem('cargotrace_lang') || 'en';
     }
 
-    function applyTranslations(lang) {
+    let isApplying = false;
+
+    function translateTextValue(trimmed, lang) {
         const map = lang === 'id' ? DICT_ID : REVERSE_EN;
-        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
-        let node;
-        while ((node = walker.nextNode())) {
-            if (!node.parentElement) continue;
-            const tag = node.parentElement.tagName;
-            if (tag === 'SCRIPT' || tag === 'STYLE') continue;
-            const raw = node.nodeValue;
-            const trimmed = raw.trim();
-            if (!trimmed) continue;
-            if (map[trimmed]) {
-                node.nodeValue = raw.replace(trimmed, map[trimmed]);
+        if (map[trimmed]) return map[trimmed];
+
+        // Dynamic prefixes (e.g. weather meta / zoom badge / role subtitle)
+        if (lang === 'id') {
+            if (trimmed.startsWith('🌐 Drag 360° • Zoom:')) {
+                return trimmed
+                    .replace('🌐 Drag 360° • Zoom:', '🌐 Putar 360° • Zoom:')
+                    .replace('Local Ports & Cities', 'Detail Kota & Pelabuhan')
+                    .replace('Regional Detail', 'Detail Wilayah')
+                    .replace('Global', 'Global');
+            }
+            if (trimmed.includes('• Live via Open-Meteo')) {
+                let out = trimmed.replace('• Live via Open-Meteo', '• Langsung via Open-Meteo');
+                Object.keys(DICT_ID).forEach(k => {
+                    if (out.includes(k)) out = out.replace(k, DICT_ID[k]);
+                });
+                return out;
+            }
+            if (trimmed.startsWith('Weather Forecast:')) {
+                return trimmed.replace('Weather Forecast:', 'Prediksi Cuaca:');
+            }
+        } else {
+            if (trimmed.startsWith('🌐 Putar 360° • Zoom:')) {
+                return trimmed
+                    .replace('🌐 Putar 360° • Zoom:', '🌐 Drag 360° • Zoom:')
+                    .replace('Detail Kota & Pelabuhan', 'Local Ports & Cities')
+                    .replace('Detail Wilayah', 'Regional Detail');
+            }
+            if (trimmed.includes('• Langsung via Open-Meteo')) {
+                let out = trimmed.replace('• Langsung via Open-Meteo', '• Live via Open-Meteo');
+                Object.keys(REVERSE_EN).forEach(k => {
+                    if (out.includes(k)) out = out.replace(k, REVERSE_EN[k]);
+                });
+                return out;
+            }
+            if (trimmed.startsWith('Prediksi Cuaca:')) {
+                return trimmed.replace('Prediksi Cuaca:', 'Weather Forecast:');
             }
         }
+        return null;
+    }
 
-        // Placeholders
-        document.querySelectorAll('input[placeholder]').forEach(inp => {
-            if (!inp.dataset.origPh) inp.dataset.origPh = inp.placeholder;
-            if (lang === 'id') {
-                if (inp.dataset.origPh.includes('Search tracking number')) {
-                    inp.placeholder = 'Cari nomor resi... (mis. CT123456)';
-                } else if (inp.dataset.origPh.includes('Search city or country')) {
-                    inp.placeholder = 'Cari kota atau negara...';
-                } else if (inp.dataset.origPh.includes('Enter Shipment Number')) {
-                    inp.placeholder = 'Masukkan Nomor Resi (mis. CT-2026-001)';
+    function applyTranslations(lang) {
+        if (isApplying) return;
+        isApplying = true;
+        try {
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+            let node;
+            while ((node = walker.nextNode())) {
+                if (!node.parentElement) continue;
+                const tag = node.parentElement.tagName;
+                if (tag === 'SCRIPT' || tag === 'STYLE') continue;
+                const raw = node.nodeValue;
+                const trimmed = raw.trim();
+                if (!trimmed) continue;
+                const translated = translateTextValue(trimmed, lang);
+                if (translated && translated !== trimmed) {
+                    node.nodeValue = raw.replace(trimmed, translated);
                 }
-            } else {
-                inp.placeholder = inp.dataset.origPh;
             }
-        });
 
-        // Update toggle buttons UI
-        document.querySelectorAll('[data-lang-btn]').forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.langBtn === lang);
-        });
+            // Placeholders
+            document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(inp => {
+                if (!inp.dataset.origPh) inp.dataset.origPh = inp.placeholder;
+                if (lang === 'id') {
+                    if (inp.dataset.origPh.includes('Search tracking number')) {
+                        inp.placeholder = 'Cari nomor resi... (mis. CT-2026-001)';
+                    } else if (inp.dataset.origPh.includes('Search city or country')) {
+                        inp.placeholder = 'Cari kota atau negara...';
+                    } else if (inp.dataset.origPh.includes('Track country / city')) {
+                        inp.placeholder = 'Lacak negara / kota...';
+                    } else if (inp.dataset.origPh.includes('Enter Shipment Number')) {
+                        inp.placeholder = 'Masukkan Nomor Resi (mis. CT-2026-001)';
+                    }
+                } else {
+                    inp.placeholder = inp.dataset.origPh;
+                }
+            });
+
+            // Update toggle buttons UI
+            document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+                const isActive = btn.dataset.langBtn === lang;
+                btn.classList.toggle('active', isActive);
+            });
+            document.documentElement.lang = lang;
+        } finally {
+            isApplying = false;
+        }
     }
 
     window.setCargoLang = function (lang) {
@@ -127,14 +283,18 @@
         applyTranslations(lang);
     };
 
-    document.addEventListener('DOMContentLoaded', function () {
-        const lang = getLang();
-        if (lang === 'id') {
-            applyTranslations('id');
-        } else {
-            document.querySelectorAll('[data-lang-btn]').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.langBtn === 'en');
+    document.addEventListener('DOMContentLoaded', () => {
+        applyTranslations(getLang());
+
+        // Re-apply when dynamic widgets (weather, zoom badge, popups) update DOM text
+        if (typeof MutationObserver !== 'undefined') {
+            let mutTimer = null;
+            const obs = new MutationObserver(() => {
+                if (isApplying) return;
+                clearTimeout(mutTimer);
+                mutTimer = setTimeout(() => applyTranslations(getLang()), 80);
             });
+            obs.observe(document.body, { childList: true, subtree: true, characterData: true });
         }
     });
 })();

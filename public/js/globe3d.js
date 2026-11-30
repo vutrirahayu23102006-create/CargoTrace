@@ -15,57 +15,67 @@ window.CARGO_GEO_DATA = {
         { lat: -6.0, lng: 128.0, label: 'Banda Sea', type: 'sea' }
     ],
     regions: [
-        // Indonesia: Islands, Cities & Ports
-        { lat: -6.21, lng: 106.85, label: 'Jakarta (Tanjung Priok)', type: 'city' },
-        { lat: -6.91, lng: 107.61, label: 'Bandung', type: 'city' },
-        { lat: -6.97, lng: 110.42, label: 'Semarang', type: 'city' },
-        { lat: -7.80, lng: 110.36, label: 'Yogyakarta', type: 'city' },
-        { lat: -7.25, lng: 112.75, label: 'Surabaya (Tanjung Perak)', type: 'city' },
-        { lat: -8.65, lng: 115.22, label: 'Denpasar, Bali', type: 'city' },
-        { lat: 3.59, lng: 98.67, label: 'Medan (Belawan)', type: 'city' },
-        { lat: -2.99, lng: 104.76, label: 'Palembang', type: 'city' },
-        { lat: 1.13, lng: 104.05, label: 'Batam', type: 'city' },
-        { lat: -0.02, lng: 109.34, label: 'Pontianak', type: 'city' },
-        { lat: -1.24, lng: 116.85, label: 'Balikpapan', type: 'city' },
-        { lat: -3.32, lng: 114.59, label: 'Banjarmasin', type: 'city' },
-        { lat: -5.14, lng: 119.43, label: 'Makassar', type: 'city' },
-        { lat: 1.48, lng: 124.84, label: 'Manado', type: 'city' },
-        { lat: -2.54, lng: 140.72, label: 'Jayapura', type: 'city' },
-        { lat: -0.5, lng: 101.5, label: 'Sumatra', type: 'region' },
-        { lat: -7.3, lng: 110.0, label: 'Java', type: 'region' },
-        { lat: 0.5, lng: 114.0, label: 'Kalimantan', type: 'region' },
-        { lat: -2.0, lng: 120.5, label: 'Sulawesi', type: 'region' },
-        { lat: -4.2, lng: 138.0, label: 'Papua', type: 'region' },
-        // Asia-Pacific Cities & Ports
-        { lat: 1.35, lng: 103.82, label: 'Singapore', type: 'city' },
-        { lat: 3.14, lng: 101.69, label: 'Kuala Lumpur', type: 'city' },
-        { lat: 5.41, lng: 100.33, label: 'Penang', type: 'city' },
-        { lat: 13.75, lng: 100.50, label: 'Bangkok', type: 'city' },
-        { lat: 10.82, lng: 106.63, label: 'Ho Chi Minh City', type: 'city' },
-        { lat: 21.03, lng: 105.85, label: 'Hanoi', type: 'city' },
-        { lat: 14.60, lng: 120.98, label: 'Manila', type: 'city' },
-        { lat: 35.68, lng: 139.69, label: 'Tokyo', type: 'city' },
-        { lat: 34.69, lng: 135.50, label: 'Osaka', type: 'city' },
-        { lat: 35.44, lng: 139.64, label: 'Yokohama', type: 'city' },
-        { lat: 37.57, lng: 126.98, label: 'Seoul', type: 'city' },
-        { lat: 35.18, lng: 129.08, label: 'Busan', type: 'city' },
-        { lat: 31.23, lng: 121.47, label: 'Shanghai', type: 'city' },
-        { lat: 22.32, lng: 114.17, label: 'Hong Kong', type: 'city' },
-        { lat: 25.03, lng: 121.57, label: 'Taipei', type: 'city' },
-        { lat: -33.87, lng: 151.21, label: 'Sydney', type: 'city' },
-        { lat: -37.81, lng: 144.96, label: 'Melbourne', type: 'city' },
-        { lat: 19.08, lng: 72.88, label: 'Mumbai', type: 'city' },
-        // Middle East, Europe & Americas
-        { lat: 25.20, lng: 55.27, label: 'Dubai', type: 'city' },
-        { lat: 21.49, lng: 39.19, label: 'Jeddah', type: 'city' },
-        { lat: 30.04, lng: 31.24, label: 'Cairo', type: 'city' },
-        { lat: 51.92, lng: 4.48, label: 'Rotterdam', type: 'city' },
-        { lat: 53.55, lng: 9.99, label: 'Hamburg', type: 'city' },
-        { lat: 51.51, lng: -0.13, label: 'London', type: 'city' },
-        { lat: 48.86, lng: 2.35, label: 'Paris', type: 'city' },
-        { lat: 40.71, lng: -74.01, label: 'New York', type: 'city' },
-        { lat: 33.74, lng: -118.27, label: 'Los Angeles', type: 'city' },
-        { lat: -23.96, lng: -46.33, label: 'Santos', type: 'city' }
+        // Tier 2: Major Regions, Islands & Primary Hubs
+        { lat: -6.21, lng: 106.85, label: 'Jakarta', type: 'city', tier: 2 },
+        { lat: -7.25, lng: 112.75, label: 'Surabaya', type: 'city', tier: 2 },
+        { lat: -0.5, lng: 101.5, label: 'Sumatra', type: 'region', tier: 2 },
+        { lat: -7.3, lng: 110.0, label: 'Java', type: 'region', tier: 2 },
+        { lat: 0.5, lng: 114.0, label: 'Kalimantan', type: 'region', tier: 2 },
+        { lat: -2.0, lng: 120.5, label: 'Sulawesi', type: 'region', tier: 2 },
+        { lat: -4.2, lng: 138.0, label: 'Papua', type: 'region', tier: 2 },
+        { lat: 1.35, lng: 103.82, label: 'Singapore', type: 'city', tier: 2 },
+        { lat: 3.14, lng: 101.69, label: 'Kuala Lumpur', type: 'city', tier: 2 },
+        { lat: 13.75, lng: 100.50, label: 'Bangkok', type: 'city', tier: 2 },
+        { lat: 10.82, lng: 106.63, label: 'Ho Chi Minh City', type: 'city', tier: 2 },
+        { lat: 14.60, lng: 120.98, label: 'Manila', type: 'city', tier: 2 },
+        { lat: 35.68, lng: 139.69, label: 'Tokyo', type: 'city', tier: 2 },
+        { lat: 37.57, lng: 126.98, label: 'Seoul', type: 'city', tier: 2 },
+        { lat: 31.23, lng: 121.47, label: 'Shanghai', type: 'city', tier: 2 },
+        { lat: 22.32, lng: 114.17, label: 'Hong Kong', type: 'city', tier: 2 },
+        { lat: -33.87, lng: 151.21, label: 'Sydney', type: 'city', tier: 2 },
+        { lat: -37.81, lng: 144.96, label: 'Melbourne', type: 'city', tier: 2 },
+        { lat: 19.08, lng: 72.88, label: 'Mumbai', type: 'city', tier: 2 },
+        { lat: 25.20, lng: 55.27, label: 'Dubai', type: 'city', tier: 2 },
+        { lat: 51.92, lng: 4.48, label: 'Rotterdam', type: 'city', tier: 2 },
+        { lat: 53.55, lng: 9.99, label: 'Hamburg', type: 'city', tier: 2 },
+        { lat: 51.51, lng: -0.13, label: 'London', type: 'city', tier: 2 },
+        { lat: 48.86, lng: 2.35, label: 'Paris', type: 'city', tier: 2 },
+        { lat: 40.71, lng: -74.01, label: 'New York', type: 'city', tier: 2 },
+        { lat: 33.74, lng: -118.27, label: 'Los Angeles', type: 'city', tier: 2 },
+        { lat: -23.96, lng: -46.33, label: 'Santos', type: 'city', tier: 2 },
+        // Tier 3: Detailed Local Districts, Ports & Regional Hubs (appear when zoomed in)
+        { lat: -6.10, lng: 106.88, label: 'Tanjung Priok Port', type: 'port', tier: 3 },
+        { lat: -7.20, lng: 112.73, label: 'Tanjung Perak Port', type: 'port', tier: 3 },
+        { lat: -6.91, lng: 107.61, label: 'Bandung', type: 'city', tier: 3 },
+        { lat: -6.97, lng: 110.42, label: 'Semarang', type: 'city', tier: 3 },
+        { lat: -7.80, lng: 110.36, label: 'Yogyakarta', type: 'city', tier: 3 },
+        { lat: -8.65, lng: 115.22, label: 'Denpasar, Bali', type: 'city', tier: 3 },
+        { lat: 3.59, lng: 98.67, label: 'Medan (Belawan)', type: 'port', tier: 3 },
+        { lat: -2.99, lng: 104.76, label: 'Palembang', type: 'city', tier: 3 },
+        { lat: 1.13, lng: 104.05, label: 'Batam', type: 'port', tier: 3 },
+        { lat: -0.02, lng: 109.34, label: 'Pontianak', type: 'city', tier: 3 },
+        { lat: -1.24, lng: 116.85, label: 'Balikpapan', type: 'city', tier: 3 },
+        { lat: -3.32, lng: 114.59, label: 'Banjarmasin', type: 'city', tier: 3 },
+        { lat: -5.14, lng: 119.43, label: 'Makassar', type: 'port', tier: 3 },
+        { lat: 1.48, lng: 124.84, label: 'Manado', type: 'city', tier: 3 },
+        { lat: -2.54, lng: 140.72, label: 'Jayapura', type: 'city', tier: 3 },
+        { lat: 2.99, lng: 101.39, label: 'Port Klang', type: 'port', tier: 3 },
+        { lat: 5.41, lng: 100.33, label: 'Penang', type: 'city', tier: 3 },
+        { lat: 21.03, lng: 105.85, label: 'Hanoi', type: 'city', tier: 3 },
+        { lat: 34.69, lng: 135.50, label: 'Osaka', type: 'city', tier: 3 },
+        { lat: 35.44, lng: 139.64, label: 'Port of Yokohama', type: 'port', tier: 3 },
+        { lat: 35.18, lng: 129.08, label: 'Busan Port', type: 'port', tier: 3 },
+        { lat: 25.03, lng: 121.57, label: 'Taipei', type: 'city', tier: 3 },
+        { lat: 29.97, lng: 32.55, label: 'Suez Canal', type: 'port', tier: 3 },
+        { lat: 21.49, lng: 39.19, label: 'Jeddah Port', type: 'port', tier: 3 },
+        { lat: 30.04, lng: 31.24, label: 'Cairo', type: 'city', tier: 3 },
+        { lat: 51.95, lng: 4.14, label: 'Europoort Rotterdam', type: 'port', tier: 3 },
+        { lat: 51.96, lng: 1.35, label: 'Felixstowe', type: 'port', tier: 3 },
+        { lat: 49.49, lng: 0.10, label: 'Le Havre', type: 'port', tier: 3 },
+        { lat: 33.75, lng: -118.21, label: 'Port of Long Beach', type: 'port', tier: 3 },
+        { lat: 37.77, lng: -122.41, label: 'San Francisco', type: 'city', tier: 3 },
+        { lat: -33.97, lng: 151.22, label: 'Port Botany', type: 'port', tier: 3 },
+        { lat: -27.47, lng: 153.02, label: 'Brisbane', type: 'city', tier: 3 }
     ],
     countries: {
         'indonesia': { name: 'Indonesia', capital: 'Jakarta', lat: -2.5, lng: 118.0, ports: 'Tanjung Priok (Jakarta), Tanjung Perak (Surabaya), Belawan (Medan)' },
@@ -136,6 +146,110 @@ window.getGeoCentroid = function (feature) {
     }
 };
 
+window.filterLabelsByZoom = function (allLabels, altitude) {
+    const alt = typeof altitude === 'number' ? altitude : 1.9;
+    return allLabels.filter(d => {
+        const tier = d.tier || (d.type === 'sea' || d.type === 'country' ? 1 : (d.type === 'origin' || d.type === 'destination' || d.type === 'tracking' ? 1 : 2));
+        if (tier <= 1) return true;
+        if (tier === 2) return alt <= 2.1;
+        return alt <= 1.25;
+    });
+};
+
+window.startRouteVehicleAnimation = function (world, routes, onVehicleClick) {
+    if (!world || !Array.isArray(routes) || !routes.length) return;
+    if (typeof world.htmlElementsData !== 'function') return;
+
+    function toRad(deg) { return (deg * Math.PI) / 180; }
+    function toDeg(rad) { return (rad * 180) / Math.PI; }
+
+    function slerpCoords(lat1, lng1, lat2, lng2, t) {
+        const phi1 = toRad(lat1), lam1 = toRad(lng1);
+        const phi2 = toRad(lat2), lam2 = toRad(lng2);
+        const x1 = Math.cos(phi1) * Math.cos(lam1), y1 = Math.cos(phi1) * Math.sin(lam1), z1 = Math.sin(phi1);
+        const x2 = Math.cos(phi2) * Math.cos(lam2), y2 = Math.cos(phi2) * Math.sin(lam2), z2 = Math.sin(phi2);
+        const dot = Math.max(-1, Math.min(1, x1 * x2 + y1 * y2 + z1 * z2));
+        const omega = Math.acos(dot);
+        if (omega < 0.0001) return { lat: lat1, lng: lng1 };
+        const sinO = Math.sin(omega);
+        const a = Math.sin((1 - t) * omega) / sinO;
+        const b = Math.sin(t * omega) / sinO;
+        const x = a * x1 + b * x2, y = a * y1 + b * y2, z = a * z1 + b * z2;
+        return { lat: toDeg(Math.atan2(z, Math.sqrt(x * x + y * y))), lng: toDeg(Math.atan2(y, x)) };
+    }
+
+    const activeRoutes = routes.map((r, idx) => {
+        const waypoints = [r.origin, ...(r.checkpoints || []), r.destination].filter(w => w && typeof w.lat === 'number' && typeof w.lng === 'number');
+        const mode = r.transport_mode || 'plane';
+        const icon = mode === 'ship' ? '🚢' : (mode === 'truck' ? '🚛' : '✈️');
+        const bg = mode === 'ship' ? '#1E3A8A' : (mode === 'truck' ? '#15803D' : '#DC2626');
+        const speed = mode === 'plane' ? 0.0042 : (mode === 'truck' ? 0.0030 : 0.0020);
+        return {
+            route: r,
+            waypoints,
+            mode,
+            icon,
+            bg,
+            speed,
+            progress: r.status === 'DELIVERED' ? 0.96 : ((idx * 0.23) % 1)
+        };
+    }).filter(x => x.waypoints.length >= 2);
+
+    function samplePosition(item) {
+        const segs = item.waypoints.length - 1;
+        const scaled = item.progress * segs;
+        const segIdx = Math.min(segs - 1, Math.floor(scaled));
+        const segT = scaled - segIdx;
+        const p1 = item.waypoints[segIdx];
+        const p2 = item.waypoints[segIdx + 1];
+        const pos = slerpCoords(p1.lat, p1.lng, p2.lat, p2.lng, segT);
+        const arcAlt = item.mode === 'plane' ? (0.04 + Math.sin(item.progress * Math.PI) * 0.14) : 0.03;
+        return {
+            id: item.route.id,
+            shipment: item.route.shipment_number,
+            carrier: item.route.carrier,
+            status: item.route.status,
+            mode: item.mode,
+            icon: item.icon,
+            bg: item.bg,
+            originCity: item.route.origin.city,
+            destCity: item.route.destination.city,
+            destCountry: item.route.destination.country,
+            lat: pos.lat,
+            lng: pos.lng,
+            alt: arcAlt
+        };
+    }
+
+    world
+        .htmlLat('lat')
+        .htmlLng('lng')
+        .htmlAltitude('alt')
+        .htmlElement(d => {
+            const el = document.createElement('div');
+            el.style.cssText = 'pointer-events:auto;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;background:' + d.bg + ';color:#FFF;font-size:10.5px;font-weight:800;white-space:nowrap;border:1.5px solid rgba(255,255,255,0.88);box-shadow:0 3px 10px rgba(0,0,0,0.45);transform:translate(-50%,-50%);';
+            el.innerHTML = '<span>' + d.icon + '</span><span>' + d.destCity + '</span>';
+            el.title = d.shipment + ': ' + d.originCity + ' → ' + d.destCity;
+            el.addEventListener('click', ev => {
+                ev.stopPropagation();
+                if (typeof onVehicleClick === 'function') onVehicleClick(d);
+            });
+            return el;
+        });
+
+    function tick() {
+        activeRoutes.forEach(item => {
+            if (item.route.status !== 'DELIVERED') {
+                item.progress = (item.progress + item.speed) % 1;
+            }
+        });
+        world.htmlElementsData(activeRoutes.map(samplePosition));
+    }
+
+    tick();
+    return setInterval(tick, 90);
+};
+
 window.initCargoGlobe3D = function (opts) {
     const container = document.getElementById(opts.containerId);
     if (!container || typeof Globe === 'undefined') return null;
@@ -184,6 +298,16 @@ window.initCargoGlobe3D = function (opts) {
         ? { lat: points[0].lat, lng: points[0].lng, altitude: opts.altitude || 1.85 }
         : { lat: -2, lng: 112, altitude: opts.altitude || 2.0 };
 
+    let allLabels = [...baseLabels];
+    function refreshZoomLabels() {
+        const p = world.pointOfView();
+        const alt = (p && typeof p.altitude === 'number') ? p.altitude : (opts.altitude || 1.9);
+        const scale = Math.max(0.24, Math.min(1.15, alt * 0.55));
+        world
+            .labelsData(window.filterLabelsByZoom(allLabels, alt))
+            .labelSize(d => (d.type === 'sea' ? 1.15 : (d.type === 'country' ? 0.85 : (d.type === 'port' ? 0.62 : (d.type === 'region' ? 0.72 : 0.65)))) * scale);
+    }
+
     const world = Globe()(container)
         .width(w)
         .height(h)
@@ -204,13 +328,13 @@ window.initCargoGlobe3D = function (opts) {
         .pointAltitude(0.06)
         .pointRadius('size')
         .pointLabel(d => '<div style="background:#2B1912;color:#FFF;padding:5px 9px;border-radius:7px;font-size:11px;"><strong>' + d.label + '</strong>' + (d.city ? '<br>' + d.city + (d.country ? ', ' + d.country : '') : '') + '</div>')
-        .labelsData(baseLabels)
+        .labelsData(window.filterLabelsByZoom(allLabels, initPov.altitude))
         .labelLat('lat')
         .labelLng('lng')
         .labelText('label')
         .labelSize(d => d.type === 'sea' ? 1.15 : (d.type === 'country' ? 0.85 : (d.type === 'region' ? 0.72 : 0.65)))
         .labelDotRadius(d => (d.type === 'sea' || d.type === 'country' || d.type === 'region') ? 0 : 0.25)
-        .labelColor(d => d.type === 'sea' ? 'rgba(186,230,253,0.9)' : (d.type === 'country' ? 'rgba(254,243,199,0.92)' : '#FFFFFF'))
+        .labelColor(d => d.type === 'sea' ? 'rgba(186,230,253,0.9)' : (d.type === 'country' ? 'rgba(254,243,199,0.92)' : (d.type === 'port' ? '#FDBA74' : '#FFFFFF')))
         .labelResolution(2);
 
     window.loadWorldCountries().then(features => {
@@ -219,10 +343,11 @@ window.initCargoGlobe3D = function (opts) {
             .filter(f => f.properties && f.properties.name)
             .map(f => {
                 const c = window.getGeoCentroid(f);
-                return { lat: c.lat, lng: c.lng, label: f.properties.name, type: 'country' };
+                return { lat: c.lat, lng: c.lng, label: f.properties.name, type: 'country', tier: 1 };
             });
+        allLabels = [...baseLabels, ...countryLabels];
+        refreshZoomLabels();
         world
-            .labelsData([...baseLabels, ...countryLabels])
             .polygonsData(features)
             .polygonCapColor(() => 'rgba(255,255,255,0.01)')
             .polygonSideColor(() => 'rgba(255,255,255,0.03)')
@@ -251,6 +376,12 @@ window.initCargoGlobe3D = function (opts) {
     ctrl.autoRotateSpeed = 0.5;
     ctrl.minDistance = 108;
     ctrl.maxDistance = 480;
+
+    let zoomTimer = null;
+    ctrl.addEventListener('change', () => {
+        clearTimeout(zoomTimer);
+        zoomTimer = setTimeout(refreshZoomLabels, 150);
+    });
 
     container.addEventListener('mouseenter', () => { ctrl.autoRotate = false; });
     container.addEventListener('mouseleave', () => { if (opts.autoRotate !== false) ctrl.autoRotate = true; });
