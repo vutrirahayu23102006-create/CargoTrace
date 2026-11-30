@@ -1444,8 +1444,9 @@ if (typeof window.startRouteVehicleAnimation === 'function') {
         const modeText = d.mode === 'ship' ? 'Sea Freight (Ship)' : (d.mode === 'truck' ? 'Land Freight (Truck)' : 'Air Freight (Plane)');
         popupEl.innerHTML =
             '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;"><strong style="color:#DC2626;">' + d.icon + ' ' + d.shipment + '</strong><button onclick="document.getElementById(\'globePinPopup\').style.display=\'none\'" style="border:none;background:none;font-weight:800;cursor:pointer;color:#6E5246;">&times;</button></div>' +
+            '<div style="font-weight:700;color:#0F766E;margin-bottom:2px;">' + d.stateLabel + '</div>' +
             '<div><strong>Route:</strong> ' + d.originCity + ' &rarr; ' + d.destCity + ', ' + d.destCountry + '</div>' +
-            '<div style="color:#6E5246;margin:2px 0 5px;">' + modeText + ' &bull; ' + d.carrier + '</div>' +
+            '<div style="color:#6E5246;margin:2px 0 5px;">' + modeText + ' &bull; ' + d.carrier + ' &bull; Coords: ' + d.lat.toFixed(2) + ', ' + d.lng.toFixed(2) + '</div>' +
             '<a href="/shipments/' + d.id + '" style="color:#EA580C;font-weight:700;text-decoration:none;">View Detail &rarr;</a>';
         popupEl.style.display = 'block';
         world.pointOfView({ lat: d.lat, lng: d.lng, altitude: 1.1 }, 600);

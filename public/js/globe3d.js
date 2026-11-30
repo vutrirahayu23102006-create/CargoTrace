@@ -184,29 +184,39 @@ window.startRouteVehicleAnimation = function (world, routes, onVehicleClick) {
         const icon = mode === 'ship' ? '🚢' : (mode === 'truck' ? '🚛' : '✈️');
         const bg = mode === 'ship' ? '#1E3A8A' : (mode === 'truck' ? '#15803D' : '#DC2626');
         const speed = mode === 'plane' ? 0.0042 : (mode === 'truck' ? 0.0030 : 0.0020);
-        const st = String(r.status || '').toUpperCase();
-        const initProgress = st === 'DELIVERED' ? 1.0 : (st === 'IN_TRANSIT' ? ((idx * 0.23) % 1) : 0.0);
+        const st = (r.status || '').toUpperCase();
+        const isMoving = ['IN_TRANSIT', 'PICKED_UP', 'OUT_FOR_DELIVERY'].includes(st);
+        const isDelivered = st === 'DELIVERED';
+        const cpCount = (r.checkpoints || []).length;
+        const startProg = isDelivered ? 1 : (isMoving ? Math.min(0.85, (cpCount / Math.max(1, waypoints.length - 1)) + ((idx * 0.12) % 0.25)) : 0);
         return {
             route: r,
-            status: st,
             waypoints,
             mode,
             icon,
             bg,
             speed,
-            progress: initProgress
+            isMoving,
+            isDelivered,
+            progress: startProg
         };
     }).filter(x => x.waypoints.length >= 2);
 
     function samplePosition(item) {
         const segs = item.waypoints.length - 1;
-        const scaled = item.progress * segs;
+        const clamped = Math.max(0, Math.min(0.9999, item.progress));
+        const scaled = clamped * segs;
         const segIdx = Math.min(segs - 1, Math.floor(scaled));
-        const segT = scaled - segIdx;
+        const segT = item.isDelivered ? 1 : (item.isMoving ? (scaled - segIdx) : 0);
         const p1 = item.waypoints[segIdx];
         const p2 = item.waypoints[segIdx + 1];
         const pos = slerpCoords(p1.lat, p1.lng, p2.lat, p2.lng, segT);
-        const arcAlt = item.mode === 'plane' ? (0.04 + Math.sin(item.progress * Math.PI) * 0.14) : 0.03;
+        const arcAlt = (item.isMoving && item.mode === 'plane') ? (0.04 + Math.sin(item.progress * Math.PI) * 0.14) : 0.03;
+        const stateLabel = item.isDelivered
+            ? '✅ Arrived at ' + item.route.destination.city
+            : (item.isMoving
+                ? '🟢 Live: ' + (p1.city || item.route.origin.city) + ' → ' + (p2.city || item.route.destination.city)
+                : '⏸ Standby at ' + item.route.origin.city);
         return {
             id: item.route.id,
             shipment: item.route.shipment_number,
@@ -214,7 +224,9 @@ window.startRouteVehicleAnimation = function (world, routes, onVehicleClick) {
             status: item.route.status,
             mode: item.mode,
             icon: item.icon,
-            bg: item.bg,
+            bg: item.isMoving ? item.bg : (item.isDelivered ? '#0F766E' : '#475569'),
+            isMoving: item.isMoving,
+            stateLabel,
             originCity: item.route.origin.city,
             destCity: item.route.destination.city,
             destCountry: item.route.destination.country,
@@ -231,8 +243,8 @@ window.startRouteVehicleAnimation = function (world, routes, onVehicleClick) {
         .htmlElement(d => {
             const el = document.createElement('div');
             el.style.cssText = 'pointer-events:auto;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;background:' + d.bg + ';color:#FFF;font-size:10.5px;font-weight:800;white-space:nowrap;border:1.5px solid rgba(255,255,255,0.88);box-shadow:0 3px 10px rgba(0,0,0,0.45);transform:translate(-50%,-50%);';
-            el.innerHTML = '<span>' + d.icon + '</span><span>' + d.destCity + '</span>';
-            el.title = d.shipment + ': ' + d.originCity + ' → ' + d.destCity;
+            el.innerHTML = '<span>' + d.icon + '</span><span>' + (d.isMoving ? '→ ' + d.destCity : (d.status === 'DELIVERED' ? '✓ ' + d.destCity : '⏸ ' + d.originCity)) + '</span>';
+            el.title = d.shipment + ' | ' + d.stateLabel + ' (' + d.lat.toFixed(2) + ', ' + d.lng.toFixed(2) + ')';
             el.addEventListener('click', ev => {
                 ev.stopPropagation();
                 if (typeof onVehicleClick === 'function') onVehicleClick(d);
@@ -242,7 +254,7 @@ window.startRouteVehicleAnimation = function (world, routes, onVehicleClick) {
 
     function tick() {
         activeRoutes.forEach(item => {
-            if (item.status === 'IN_TRANSIT') {
+            if (item.isMoving) {
                 item.progress = (item.progress + item.speed) % 1;
             }
         });
