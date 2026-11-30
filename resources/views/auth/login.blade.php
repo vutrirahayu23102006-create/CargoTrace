@@ -63,28 +63,93 @@
 
         .anim-plane {
             position: absolute;
-            top: 22%;
-            left: -90px;
-            width: 78px;
-            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+            top: 20%;
+            left: -140px;
+            width: 118px;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.42));
             animation: flyPlane 15s linear infinite;
+        }
+
+        /* Ocean strip for animated ship */
+        .anim-sea-strip {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 13.5%;
+            height: 36px;
+            background: linear-gradient(180deg, rgba(56, 189, 248, 0.22) 0%, rgba(14, 116, 144, 0.48) 55%, rgba(15, 23, 42, 0.58) 100%);
+            border-top: 1.5px solid rgba(186, 230, 253, 0.45);
+            backdrop-filter: blur(2px);
+            overflow: hidden;
+        }
+        .anim-sea-waves {
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                90deg,
+                rgba(255,255,255,0.22) 0px,
+                rgba(255,255,255,0.22) 26px,
+                transparent 26px,
+                transparent 58px
+            );
+            height: 2px;
+            top: 9px;
+            animation: seaWaveSlide 4s linear infinite;
+        }
+        @keyframes seaWaveSlide {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-58px); }
         }
 
         .anim-ship {
             position: absolute;
-            bottom: 18%;
-            left: -130px;
-            width: 112px;
-            filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+            bottom: calc(13.5% + 14px);
+            left: -140px;
+            width: 124px;
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5));
             animation: sailShip 24s linear infinite;
+        }
+
+        /* Asphalt road strip for animated truck */
+        .anim-road-strip {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 40px;
+            background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%);
+            border-top: 2px solid rgba(251, 146, 60, 0.55);
+            box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+        }
+        .anim-road-dashes {
+            position: absolute;
+            left: 0;
+            right: -60px;
+            top: 50%;
+            height: 3px;
+            margin-top: -1.5px;
+            background: repeating-linear-gradient(
+                90deg,
+                #FACC15 0px,
+                #FACC15 26px,
+                transparent 26px,
+                transparent 52px
+            );
+            opacity: 0.85;
+            animation: roadDashSlide 1.4s linear infinite;
+        }
+        @keyframes roadDashSlide {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-52px); }
         }
 
         .anim-truck {
             position: absolute;
-            bottom: 4.5%;
-            left: -110px;
-            width: 96px;
-            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+            bottom: 12px;
+            left: -130px;
+            width: 110px;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
             animation: driveTruck 14s linear infinite;
         }
 
@@ -485,26 +550,38 @@
         <path d="M0 95C60 100 90 155 170 165C225 172 260 182 300 190H0V95Z" fill="#FB923C" fill-opacity="0.75"/>
     </svg>
 
-    {{-- Animated Plane, Ship & Truck --}}
+    {{-- Animated Plane, Ship (+ Sea) & Truck (+ Road) --}}
     <div class="transport-layer" aria-hidden="true">
-        <svg class="anim-plane" viewBox="0 0 64 32" fill="none">
-            <path d="M6 18L22 14L34 4L40 5L34 14L52 12L58 8L61 9L56 15L60 20L56 21L50 17L32 19L24 28L19 27L22 19L8 21L4 19L6 18Z" fill="#FFFFFF"/>
-            <path d="M26 16L48 14" stroke="#F97316" stroke-width="2" stroke-linecap="round"/>
+        <svg class="anim-plane" viewBox="0 0 92 36" fill="none">
+            <path d="M2 21L22 19" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 3"/>
+            <path d="M6 24L18 22.5" stroke="rgba(253,186,116,0.45)" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M26 20L42 16L54 5L61 6L55 16L74 14L81 9L85 10L79 17L84 23L79 24L72 20L53 22L44 32L38 31L42 22L28 24L23 22L26 20Z" fill="#FFFFFF"/>
+            <path d="M47 18.5L70 16.5" stroke="#F97316" stroke-width="2.2" stroke-linecap="round"/>
         </svg>
 
-        <svg class="anim-ship" viewBox="0 0 96 42" fill="none">
-            <rect x="26" y="14" width="14" height="10" rx="1.5" fill="#F97316"/>
-            <rect x="42" y="14" width="14" height="10" rx="1.5" fill="#38BDF8"/>
-            <rect x="34" y="5" width="14" height="9" rx="1.5" fill="#FACC15"/>
-            <rect x="60" y="9" width="10" height="15" rx="1.5" fill="#FFFFFF"/>
-            <path d="M8 24H86L78 37H16L8 24Z" fill="#0F172A" stroke="#FDBA74" stroke-width="1.5"/>
+        <div class="anim-sea-strip">
+            <div class="anim-sea-waves"></div>
+        </div>
+        <svg class="anim-ship" viewBox="0 0 104 44" fill="none">
+            <rect x="26" y="14" width="15" height="10" rx="1.5" fill="#F97316"/>
+            <rect x="43" y="14" width="15" height="10" rx="1.5" fill="#38BDF8"/>
+            <rect x="34" y="5" width="15" height="9" rx="1.5" fill="#FACC15"/>
+            <rect x="62" y="9" width="11" height="15" rx="1.5" fill="#FFFFFF"/>
+            <rect x="64" y="11.5" width="6" height="3.5" rx="0.5" fill="#38BDF8"/>
+            <rect x="66" y="4" width="3.5" height="5" fill="#DC2626"/>
+            <path d="M8 24H90L81 38H16L8 24Z" fill="#0F172A" stroke="#FDBA74" stroke-width="1.5"/>
+            <path d="M13 33H84" stroke="#DC2626" stroke-width="2"/>
         </svg>
 
-        <svg class="anim-truck" viewBox="0 0 88 36" fill="none">
+        <div class="anim-road-strip">
+            <div class="anim-road-dashes"></div>
+        </div>
+        <svg class="anim-truck" viewBox="0 0 102 38" fill="none">
             <rect x="4" y="6" width="48" height="20" rx="3" fill="#F97316"/>
             <rect x="8" y="10" width="22" height="4" rx="1" fill="#FFEDD5"/>
             <path d="M52 12H70L79 19V26H52V12Z" fill="#FFFFFF"/>
             <path d="M56 15H67L73 20H56V15Z" fill="#38BDF8"/>
+            <path d="M79 21L98 17V27L79 24V21Z" fill="rgba(254, 240, 138, 0.38)"/>
             <circle cx="18" cy="28" r="5" fill="#0F172A" stroke="#CBD5E1" stroke-width="2"/>
             <circle cx="42" cy="28" r="5" fill="#0F172A" stroke="#CBD5E1" stroke-width="2"/>
             <circle cx="67" cy="28" r="5" fill="#0F172A" stroke="#CBD5E1" stroke-width="2"/>
