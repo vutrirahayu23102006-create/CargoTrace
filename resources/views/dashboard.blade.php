@@ -65,14 +65,22 @@
     .banner-left { max-width: 440px; position: relative; z-index: 2; }
 
     /* Spinning banner globe — centred on the right half of the banner */
-    .banner-globe-wrap {
+    .banner-globe-stage {
         position: absolute;
         right: 90px;
         top: 50%;
         transform: translateY(-50%);
+        width: 180px;
+        height: 180px;
         z-index: 2;
         pointer-events: none;
-        /* ring + globe share one container so the ring always wraps the globe */
+    }
+    .banner-globe-wrap {
+        position: relative;
+        width: 180px;
+        height: 180px;
+        z-index: 2;
+        pointer-events: none;
     }
     #bannerGlobe {
         width: 180px;
@@ -160,9 +168,8 @@
     .banner-orbit {
         /* ring wraps the 180px globe — 220px ring = 20px clearance each side */
         position: absolute;
-        right: calc(90px - 20px);
-        top: 50%;
-        margin-top: -110px;
+        top: -20px;
+        left: -20px;
         width: 220px;
         height: 220px;
         border-radius: 50%;
@@ -690,10 +697,39 @@
         .stats-grid { grid-template-columns: repeat(2, 1fr); }
         .mid-grid, .bottom-grid { grid-template-columns: 1fr; }
     }
+    @media (max-width: 900px) {
+        .welcome-banner {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 24px 22px 54px;
+        }
+        .banner-left { max-width: 100%; }
+        .banner-globe-stage {
+            position: relative;
+            right: auto;
+            top: auto;
+            transform: none;
+            margin: 26px auto 8px;
+        }
+    }
+    @media (max-width: 768px) {
+        .banner-globe-stage,
+        .banner-globe-wrap,
+        #bannerGlobe {
+            width: 140px;
+            height: 140px;
+        }
+        .banner-orbit {
+            width: 176px;
+            height: 176px;
+            top: -18px;
+            left: -18px;
+        }
+    }
     @media (max-width: 600px) {
         .stats-grid { grid-template-columns: 1fr; }
         .donut-layout { grid-template-columns: 1fr; justify-items: center; }
-        .welcome-banner { padding: 20px; }
+        .welcome-banner { padding: 20px 18px 52px; }
     }
 </style>
 @endpush
@@ -744,16 +780,16 @@
             @endif
         </div>
 
-        {{-- Orbiting Airplane around the Earth Globe --}}
-        <div class="banner-orbit" aria-hidden="true">
-            <svg class="banner-orbit-plane" width="28" height="28" viewBox="0 0 24 24" fill="#FFFFFF">
-                <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
-            </svg>
-        </div>
-
-        {{-- Spinning 3D Globe in Banner --}}
-        <div class="banner-globe-wrap" aria-hidden="true">
-            <div id="bannerGlobe"></div>
+        {{-- Spinning 3D Globe + Orbiting Airplane Stage --}}
+        <div class="banner-globe-stage" aria-hidden="true">
+            <div class="banner-orbit">
+                <svg class="banner-orbit-plane" width="28" height="28" viewBox="0 0 24 24" fill="#FFFFFF">
+                    <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                </svg>
+            </div>
+            <div class="banner-globe-wrap">
+                <div id="bannerGlobe"></div>
+            </div>
         </div>
 
         {{-- Sea & Container Ship --}}
@@ -1532,8 +1568,9 @@ new Chart(document.getElementById('donutChart'), {
 (function() {
     const el = document.getElementById('bannerGlobe');
     if (!el || typeof Globe === 'undefined') return;
+    const globeSize = window.innerWidth <= 768 ? 140 : 180;
     const g = Globe({ animateIn: false })(el)
-        .width(180).height(180)
+        .width(globeSize).height(globeSize)
         .backgroundColor('rgba(0,0,0,0)')
         .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-day.jpg')
         .showGraticules(false)
