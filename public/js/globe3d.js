@@ -185,10 +185,12 @@ window.startRouteVehicleAnimation = function (world, routes, onVehicleClick) {
         const bg = mode === 'ship' ? '#1E3A8A' : (mode === 'truck' ? '#15803D' : '#DC2626');
         const speed = mode === 'plane' ? 0.0042 : (mode === 'truck' ? 0.0030 : 0.0020);
         const st = (r.status || '').toUpperCase();
-        const isMoving = ['IN_TRANSIT', 'PICKED_UP', 'OUT_FOR_DELIVERY'].includes(st);
+        // Move ONLY when actually in transit / out for delivery (CREATED, BOOKED, PICKED_UP stay at Origin)
+        const isMoving = ['IN_TRANSIT', 'OUT_FOR_DELIVERY'].includes(st);
         const isDelivered = st === 'DELIVERED';
         const cpCount = (r.checkpoints || []).length;
-        const startProg = isDelivered ? 1 : (isMoving ? Math.min(0.85, (cpCount / Math.max(1, waypoints.length - 1)) + ((idx * 0.12) % 0.25)) : 0);
+        const minProg = Math.min(0.85, cpCount / Math.max(1, waypoints.length - 1));
+        const startProg = isDelivered ? 1 : (isMoving ? Math.min(0.92, minProg + ((idx * 0.12) % 0.22)) : 0);
         return {
             route: r,
             waypoints,
@@ -198,6 +200,7 @@ window.startRouteVehicleAnimation = function (world, routes, onVehicleClick) {
             speed,
             isMoving,
             isDelivered,
+            minProg,
             progress: startProg
         };
     }).filter(x => x.waypoints.length >= 2);
@@ -255,7 +258,8 @@ window.startRouteVehicleAnimation = function (world, routes, onVehicleClick) {
     function tick() {
         activeRoutes.forEach(item => {
             if (item.isMoving) {
-                item.progress = (item.progress + item.speed) % 1;
+                item.progress += item.speed;
+                if (item.progress >= 0.98) item.progress = item.minProg;
             }
         });
         world.htmlElementsData(activeRoutes.map(samplePosition));
