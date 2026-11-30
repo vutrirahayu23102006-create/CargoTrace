@@ -235,6 +235,74 @@ class CargoTraceSeeder extends Seeder
                 'item' => ['Export Garment Pallets', 18, 410.00, 'Group C: Southeast Asia to Australia express'],
                 'event_desc' => 'Cargo picked up from Surabaya warehouse for Melbourne flight.',
             ],
+            [
+                'number' => 'CT-2026-009',
+                'carrier' => $dhl,
+                'origin' => $jakarta,
+                'checkpoint' => $singapore,
+                'destination' => $hamburg,
+                'cargo' => 'Medical Instruments',
+                'weight' => 95.00,
+                'volume' => 0.850,
+                'status' => 'DELIVERED',
+                'dep' => now()->subDays(24),
+                'exp_arr' => now()->subDays(20),
+                'est_arr' => now()->subDays(20),
+                'act_arr' => now()->subDays(20)->subHours(3),
+                'item' => ['Precision Diagnostic Scanners', 5, 95.00, 'Group A: Southeast Asia to Europe delivered'],
+                'event_desc' => 'Delivered on schedule at Hamburg Air Cargo Center.',
+            ],
+            [
+                'number' => 'CT-2026-010',
+                'carrier' => $maersk,
+                'origin' => $tokyo,
+                'checkpoint' => null,
+                'destination' => $losAngeles,
+                'cargo' => 'Robotics Components',
+                'weight' => 1450.00,
+                'volume' => 11.200,
+                'status' => 'DELIVERED',
+                'dep' => now()->subDays(19),
+                'exp_arr' => now()->subDays(12),
+                'est_arr' => now()->subDays(12),
+                'act_arr' => now()->subDays(12)->subHours(1),
+                'item' => ['Industrial Robotic Arms', 8, 1450.00, 'Group B: Asia to North America delivered'],
+                'event_desc' => 'Container cleared Port of Los Angeles and delivered.',
+            ],
+            [
+                'number' => 'CT-2026-011',
+                'carrier' => $jne,
+                'origin' => $surabaya,
+                'checkpoint' => null,
+                'destination' => $jakarta,
+                'cargo' => 'Consumer Goods',
+                'weight' => 520.00,
+                'volume' => 4.400,
+                'status' => 'DELIVERED',
+                'dep' => now()->subDays(14),
+                'exp_arr' => now()->subDays(12),
+                'est_arr' => now()->subDays(12),
+                'act_arr' => now()->subDays(12),
+                'item' => ['Retail Distribution Cartons', 90, 520.00, 'Java Land Corridor'],
+                'event_desc' => 'Delivered to Jakarta Distribution Hub.',
+            ],
+            [
+                'number' => 'CT-2026-012',
+                'carrier' => $fedex,
+                'origin' => $singapore,
+                'checkpoint' => null,
+                'destination' => $sydney,
+                'cargo' => 'Pharmaceuticals',
+                'weight' => 210.00,
+                'volume' => 1.600,
+                'status' => 'CREATED',
+                'dep' => now()->subDays(11),
+                'exp_arr' => now()->addDays(1),
+                'est_arr' => now()->addDays(1),
+                'act_arr' => null,
+                'item' => ['Temperature-Controlled Vaccines', 30, 210.00, 'Group C: Southeast Asia to Australia'],
+                'event_desc' => 'Shipment registered and awaiting dispatch at Singapore Hub.',
+            ],
         ];
 
         $shipmentsByNum = [];
@@ -257,6 +325,9 @@ class CargoTraceSeeder extends Seeder
                     'actual_delivered_at' => $s['act_arr'],
                 ]
             );
+            $sh->created_at = $s['dep'];
+            $sh->updated_at = $s['dep'];
+            $sh->save();
             $shipmentsByNum[$s['number']] = $sh;
 
             ShipmentItem::firstOrCreate(
