@@ -135,6 +135,46 @@
         'Shipment Status': 'Status Pengiriman',
         'Total': 'Total',
 
+        // Audit Logs, Carriers, Exceptions, Notifications, Profile, Delay Rules, Users, Shipments
+        'Time': 'Waktu',
+        'Actor': 'Pelaku',
+        'Action': 'Aksi',
+        'Entity': 'Entitas',
+        'IP': 'Alamat IP',
+        'Name': 'Nama',
+        'Email / Phone': 'Email / Telepon',
+        'Shipment': 'Pengiriman',
+        'Type': 'Jenis',
+        'Detected At': 'Terdeteksi Pada',
+        'Update Status': 'Perbarui Status',
+        '🗺️ Hub Locations Map': '🗺️ Peta Lokasi Hub',
+        '👤 Account Information': '👤 Informasi Akun',
+        '🔒 Change Password': '🔒 Ubah Kata Sandi',
+        '⚙️ Delay Severity Thresholds': '⚙️ Batas Tingkat Keterlambatan',
+        'Add New Shipment': 'Tambah Pengiriman Baru',
+        'Shipment Information': 'Informasi Pengiriman',
+        'Shipment Details': 'Detail Pengiriman',
+        'Shipping Route': 'Rute Pengiriman',
+        'ETA & Destination Weather': 'ETA & Cuaca Tujuan',
+        'Shipment Route Map': 'Peta Rute Pengiriman',
+        'Add Tracking Update': 'Tambah Pembaruan Pelacakan',
+        'Shipment Exceptions': 'Kendala Pengiriman',
+        '⏱️ Tracking Timeline': '⏱️ Linimasa Pelacakan',
+        '➕ Add New User': '➕ Tambah Pengguna Baru',
+        '👥 Users Directory': '👥 Daftar Pengguna',
+        'Email': 'Email',
+        'Joined': 'Bergabung',
+        'Shipment #': 'No. Resi',
+        'Origin → Destination': 'Asal → Tujuan',
+        'Cargo': 'Kargo',
+        'Open': 'Terbuka',
+        'Resolved': 'Terselesaikan',
+        'High': 'Tinggi',
+        'Medium': 'Sedang',
+        'Low': 'Rendah',
+        'Current Password': 'Kata Sandi Saat Ini',
+        'Confirm New Password': 'Konfirmasi Kata Sandi Baru',
+
         // Tracking, Locations, Carriers, Exceptions, Users, Profile
         'Shipment Tracking': 'Pelacakan Pengiriman',
         'Search by shipment number and inspect live route & timeline': 'Cari berdasarkan nomor resi dan lihat rute & linimasa langsung',
@@ -211,6 +251,15 @@
             if (trimmed.startsWith('Weather Forecast:')) {
                 return trimmed.replace('Weather Forecast:', 'Prediksi Cuaca:');
             }
+            if (trimmed.startsWith('📦 Shipment List')) {
+                return trimmed.replace('📦 Shipment List', '📦 Daftar Pengiriman');
+            }
+            if (trimmed.startsWith('🔔 All Notifications')) {
+                return trimmed.replace('🔔 All Notifications', '🔔 Semua Notifikasi').replace('unread', 'belum dibaca');
+            }
+            if (trimmed.startsWith('🗺️ Route Map —')) {
+                return trimmed.replace('🗺️ Route Map —', '🗺️ Peta Rute —');
+            }
         } else {
             if (trimmed.startsWith('🌐 Putar 360° • Zoom:')) {
                 return trimmed
@@ -227,6 +276,15 @@
             }
             if (trimmed.startsWith('Prediksi Cuaca:')) {
                 return trimmed.replace('Prediksi Cuaca:', 'Weather Forecast:');
+            }
+            if (trimmed.startsWith('📦 Daftar Pengiriman')) {
+                return trimmed.replace('📦 Daftar Pengiriman', '📦 Shipment List');
+            }
+            if (trimmed.startsWith('🔔 Semua Notifikasi')) {
+                return trimmed.replace('🔔 Semua Notifikasi', '🔔 All Notifications').replace('belum dibaca', 'unread');
+            }
+            if (trimmed.startsWith('🗺️ Peta Rute —')) {
+                return trimmed.replace('🗺️ Peta Rute —', '🗺️ Route Map —');
             }
         }
         return null;
