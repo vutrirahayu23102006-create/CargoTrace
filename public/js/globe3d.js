@@ -184,14 +184,17 @@ window.startRouteVehicleAnimation = function (world, routes, onVehicleClick) {
         const icon = mode === 'ship' ? '🚢' : (mode === 'truck' ? '🚛' : '✈️');
         const bg = mode === 'ship' ? '#1E3A8A' : (mode === 'truck' ? '#15803D' : '#DC2626');
         const speed = mode === 'plane' ? 0.0042 : (mode === 'truck' ? 0.0030 : 0.0020);
+        const st = String(r.status || '').toUpperCase();
+        const initProgress = st === 'DELIVERED' ? 1.0 : (st === 'IN_TRANSIT' ? ((idx * 0.23) % 1) : 0.0);
         return {
             route: r,
+            status: st,
             waypoints,
             mode,
             icon,
             bg,
             speed,
-            progress: r.status === 'DELIVERED' ? 0.96 : ((idx * 0.23) % 1)
+            progress: initProgress
         };
     }).filter(x => x.waypoints.length >= 2);
 
@@ -239,7 +242,7 @@ window.startRouteVehicleAnimation = function (world, routes, onVehicleClick) {
 
     function tick() {
         activeRoutes.forEach(item => {
-            if (item.route.status !== 'DELIVERED') {
+            if (item.status === 'IN_TRANSIT') {
                 item.progress = (item.progress + item.speed) % 1;
             }
         });
