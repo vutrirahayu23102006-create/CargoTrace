@@ -1069,7 +1069,11 @@
                     <svg width="16" height="16" fill="none" stroke="#DC2626" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
                     Recent Shipments
                 </h3>
-                <a href="{{ route('shipments.index') }}" class="link-view-pill">View All &rarr;</a>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <a href="{{ route('shipments.export.csv') }}" class="link-view-pill" title="Export CSV / Excel">📥 Export CSV</a>
+                    <button type="button" onclick="window.print()" class="link-view-pill" style="cursor:pointer;" title="Print / Save PDF">🖨️ Export PDF</button>
+                    <a href="{{ route('shipments.index') }}" class="link-view-pill">View All &rarr;</a>
+                </div>
             </div>
             <div style="overflow-x:auto;">
                 <table>

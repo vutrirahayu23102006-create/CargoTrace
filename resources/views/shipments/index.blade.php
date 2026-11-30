@@ -44,11 +44,15 @@
     </div>
 
     <div class="card" style="overflow-x: auto;">
-        <div class="card-header">
+        <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
             <h2>📦 Shipment List ({{ $shipments->total() }})</h2>
-            @if(in_array(auth()->user()->role, ['admin', 'operator'], true))
-                <a href="{{ route('shipments.create') }}" class="btn-orange">+ Create Shipment</a>
-            @endif
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <a href="{{ route('shipments.export.csv') }}" class="btn-outline" style="text-decoration:none;">📥 Export CSV</a>
+                <button type="button" onclick="window.print()" class="btn-outline">🖨️ Export PDF</button>
+                @if(in_array(auth()->user()->role, ['admin', 'operator'], true))
+                    <a href="{{ route('shipments.create') }}" class="btn-orange">+ Create Shipment</a>
+                @endif
+            </div>
         </div>
 
         <table>

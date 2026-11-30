@@ -367,6 +367,14 @@
             white-space: nowrap;
         }
 
+        @media print {
+            .sidebar, .topbar-right, .mobile-menu-btn, .globe-controls, .globe-search-box, .btn-orange, .btn-outline, button[onclick*="print"] {
+                display: none !important;
+            }
+            .main-wrap, main { margin-left: 0 !important; padding: 0 !important; background: #FFFFFF !important; }
+            body { background: #FFFFFF !important; }
+        }
+
         .bell-btn {
             position: relative;
             width: 40px;

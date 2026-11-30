@@ -520,6 +520,77 @@
             border-color: #F97316;
         }
 
+        /* Language toggle on login */
+        .login-lang-toggle {
+            position: fixed;
+            top: 18px;
+            right: 22px;
+            z-index: 20;
+            display: inline-flex;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            padding: 4px;
+            border-radius: 999px;
+            border: 1px solid rgba(254, 215, 170, 0.8);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+        }
+        .login-lang-btn {
+            border: none;
+            background: transparent;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #6B7280;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .login-lang-btn.active {
+            background: linear-gradient(135deg, #DC2626, #EA580C);
+            color: #FFFFFF;
+        }
+
+        /* Google Account Picker Modal */
+        .google-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .google-modal-backdrop.open { display: flex; }
+        .google-modal {
+            width: 100%;
+            max-width: 370px;
+            background: #FFFFFF;
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+            color: #1F2937;
+        }
+        .google-acct-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            text-align: left;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid #E5E7EB;
+            background: #F9FAFB;
+            cursor: pointer;
+            margin-bottom: 8px;
+            transition: all 0.15s;
+        }
+        .google-acct-item:hover {
+            border-color: #F97316;
+            background: #FFF7ED;
+        }
+
         @media (max-width: 960px) {
             .page-container {
                 grid-template-columns: 1fr;
@@ -539,6 +610,11 @@
     </style>
 </head>
 <body>
+    <div class="login-lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="login-lang-btn active" data-lang-btn="en" onclick="setCargoLang('en')">EN</button>
+        <button type="button" class="login-lang-btn" data-lang-btn="id" onclick="setCargoLang('id')">ID</button>
+    </div>
+
     <img src="{{ asset('images/cargotrace-login-bg.jpg') }}"
          alt="CargoTrace Global Logistics"
          class="scene-bg">
@@ -693,7 +769,7 @@
 
                 <div class="or-divider">or</div>
 
-                <button type="button" class="google-btn" onclick="showNotice('Google Sign-In is disabled in local mode. Please sign in with your CargoTrace email and password.')">
+                <button type="button" class="google-btn" onclick="openGoogleModal()">
                     <svg width="18" height="18" viewBox="0 0 24 24">
                         <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.2-1.4 3.6-5.4 3.6-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.1 14.6 2.2 12 2.2 6.6 2.2 2.2 6.6 2.2 12s4.4 9.8 9.8 9.8c5.7 0 9.4-4 9.4-9.6 0-.6-.1-1.1-.2-2H12z"/>
                     </svg>
@@ -717,6 +793,33 @@
         </section>
     </main>
 
+    {{-- Google Account Picker Modal --}}
+    <div id="googleModal" class="google-modal-backdrop" onclick="if(event.target===this) closeGoogleModal()">
+        <div class="google-modal">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <div style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.2-1.4 3.6-5.4 3.6-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.1 14.6 2.2 12 2.2 6.6 2.2 2.2 6.6 2.2 12s4.4 9.8 9.8 9.8c5.7 0 9.4-4 9.4-9.6 0-.6-.1-1.1-.2-2H12z"/></svg>
+                    <span>Choose a CargoTrace Account</span>
+                </div>
+                <button type="button" onclick="closeGoogleModal()" style="border:none;background:none;font-size:18px;font-weight:800;cursor:pointer;color:#6B7280;">&times;</button>
+            </div>
+            <p style="font-size:12px;color:#6B7280;margin-bottom:14px;">Select your account below, then enter your password to sign in.</p>
+            <button type="button" class="google-acct-item" onclick="selectGoogleAccount('vutri@cargotrace.test')">
+                <div style="width:34px;height:34px;border-radius:50%;background:#EA580C;color:#FFF;display:flex;align-items:center;justify-content:center;font-weight:800;">V</div>
+                <div><div style="font-weight:700;font-size:13px;">Vutri (Customer)</div><div style="font-size:11.5px;color:#6B7280;">vutri@cargotrace.test</div></div>
+            </button>
+            <button type="button" class="google-acct-item" onclick="selectGoogleAccount('operator@cargotrace.test')">
+                <div style="width:34px;height:34px;border-radius:50%;background:#0D9488;color:#FFF;display:flex;align-items:center;justify-content:center;font-weight:800;">O</div>
+                <div><div style="font-weight:700;font-size:13px;">CargoTrace Operator</div><div style="font-size:11.5px;color:#6B7280;">operator@cargotrace.test</div></div>
+            </button>
+            <button type="button" class="google-acct-item" onclick="selectGoogleAccount('admin@cargotrace.test')">
+                <div style="width:34px;height:34px;border-radius:50%;background:#1E3A8A;color:#FFF;display:flex;align-items:center;justify-content:center;font-weight:800;">A</div>
+                <div><div style="font-weight:700;font-size:13px;">CargoTrace Admin</div><div style="font-size:11.5px;color:#6B7280;">admin@cargotrace.test</div></div>
+            </button>
+        </div>
+    </div>
+
+    <script src="{{ asset('js/i18n.js') }}"></script>
     <script>
         function togglePassword() {
             const input = document.getElementById('password');
@@ -728,6 +831,18 @@
             const pass = document.getElementById('password');
             pass.value = '';
             pass.focus();
+        }
+
+        function openGoogleModal() {
+            document.getElementById('googleModal').classList.add('open');
+        }
+        function closeGoogleModal() {
+            document.getElementById('googleModal').classList.remove('open');
+        }
+        function selectGoogleAccount(email) {
+            closeGoogleModal();
+            fillEmail(email);
+            showNotice('Account selected: ' + email + '. Enter your password to continue.');
         }
 
         function showNotice(msg) {

@@ -174,6 +174,26 @@
         'Low': 'Rendah',
         'Current Password': 'Kata Sandi Saat Ini',
         'Confirm New Password': 'Konfirmasi Kata Sandi Baru',
+        '📥 Export CSV': '📥 Ekspor CSV',
+        '🖨️ Export PDF': '🖨️ Ekspor PDF',
+
+        // Login Page
+        'Welcome Back!': 'Selamat Datang Kembali!',
+        'Sign in to your CargoTrace account': 'Masuk ke akun CargoTrace Anda',
+        'Global Shipment': 'Pengiriman Global',
+        'Tracking Platform': 'Platform Pelacakan',
+        'Track your shipments in real-time and manage your logistics with ease.': 'Lacak pengiriman Anda secara langsung dan kelola logistik dengan mudah.',
+        'Track • Monitor • Deliver': 'Lacak • Pantau • Antar',
+        'Remember Me': 'Ingat Saya',
+        'Forgot Password?': 'Lupa Kata Sandi?',
+        'Login': 'Masuk',
+        'or': 'atau',
+        'Continue with Google': 'Lanjutkan dengan Google',
+        "Don't have an account?": 'Belum punya akun?',
+        'Contact Admin': 'Hubungi Admin',
+        'Quick Fill Email (Password Manual)': 'Isi Cepat Email (Kata Sandi Manual)',
+        'Choose a CargoTrace Account': 'Pilih Akun CargoTrace',
+        'Select your account below, then enter your password to sign in.': 'Pilih akun Anda di bawah ini, lalu masukkan kata sandi untuk masuk.',
 
         // Tracking, Locations, Carriers, Exceptions, Users, Profile
         'Shipment Tracking': 'Pelacakan Pengiriman',
