@@ -97,23 +97,27 @@ Open the application at:
 
 http://127.0.0.1:8000
 
-## Demo Account
+## Live Deployment
 
-The following account is provided for local demonstration when the project seeder creates it:
+- **Production URL:** https://vutri-ct.up.railway.app
 
-| Field | Value |
-|---|---|
-| Email | admin@cargotrace.test |
-| Password | CargoAdmin2026! |
-| Role | Admin |
+## Demo Accounts
+
+The following accounts are created by `CargoTraceSeeder`:
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@cargotrace.test` | `vutri123` |
+| Operator | `operator@cargotrace.test` | `vutri123` |
+| Customer | `vutri@cargotrace.test` | `vutri123` |
 
 Change demo credentials before using the application in any public or production environment.
 
-## API Documentation
+## Documentation (ERD, Architecture & API)
 
-API documentation is available in:
-
-`docs/API.md`
+- **System Architecture:** [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+- **Database & ERD:** [`docs/DATABASE.md`](docs/DATABASE.md)
+- **API Documentation:** [`docs/API.md`](docs/API.md)
 
 ### Available Endpoints
 

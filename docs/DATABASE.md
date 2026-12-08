@@ -5,6 +5,26 @@
 CargoTrace uses a relational MySQL database managed through Laravel
 Eloquent ORM and database migrations.
 
+## Entity Relationship Diagram (ERD)
+
+```mermaid
+erDiagram
+    USERS ||--o{ SHIPMENTS : "owns (customer_id)"
+    USERS ||--o{ SHIPMENTS : "creates (created_by)"
+    USERS ||--o{ TRACKING_EVENTS : "records"
+    USERS ||--o{ SHIPMENT_EXCEPTIONS : "reports/resolves"
+    USERS ||--o{ NOTIFICATIONS : "receives"
+    USERS ||--o{ AUDIT_LOGS : "performs"
+    CARRIERS ||--o{ SHIPMENTS : "carries"
+    LOCATIONS ||--o{ SHIPMENTS : "origin"
+    LOCATIONS ||--o{ SHIPMENTS : "destination"
+    LOCATIONS ||--o{ TRACKING_EVENTS : "checkpoint"
+    SHIPMENTS ||--o{ SHIPMENT_ITEMS : "contains"
+    SHIPMENTS ||--o{ TRACKING_EVENTS : "has_history"
+    SHIPMENTS ||--o{ SHIPMENT_EXCEPTIONS : "has_exceptions"
+    SHIPMENTS ||--o{ NOTIFICATIONS : "triggers"
+```
+
 The database stores user accounts, shipment information, carriers,
 locations, shipment items, tracking events, shipment exceptions,
 delay rules, notifications, and audit logs.
